@@ -1,3 +1,3 @@
-# Conquest of Anáhuac — the Legatus's map
+# Wargames
 
-Player-facing campaign map for the Legion of the Dragon's western expedition. Shows only what the Legatus knows: fog of war applies. Updated after each turn.
+Campaign maps and battle records for running wargames. Player-facing views only; GM boards are encrypted.
