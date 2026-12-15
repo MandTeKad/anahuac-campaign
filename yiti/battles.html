@@ -152,7 +152,7 @@ function drawPick(){$('pick').innerHTML=B.length>1?B.map((b,i)=>`<button type="b
 function drawSteps(){const b=B[bi];$('steps').innerHTML=b.phases.map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="${i===pi}">${i+1}. ${esc(p.t)}</button>`).join('')}
 function draw(){
   const b=B[bi],p=b.phases[pi];
-  $('ter').innerHTML=b.terrain;
+  $('ter').innerHTML=b.terrain+(p.ov||'');
   $('arr').innerHTML=(p.a||[]).map(NATO.arrow).join('');
   const us=(p.u||[]).concat(GMB?(p.gu||[]).map(u=>Object.assign({},u,{gm:1,ap:1})):[]);
   $('units').innerHTML=us.map(u=>NATO.unit(u,esc)).join('');
