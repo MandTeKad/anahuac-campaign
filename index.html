@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anahuac, Day 25</title>
+<meta name="claude:search" content="A fog-of-war campaign map for a fantasy wargame on a Mesoamerican coast, showing the player's base, allies, scouted roads and terrain, with the interior hidden in fog. Tap places for scout reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1ea,#0e1716);--ink:light-dark(#14201e,#e6ece4);--mut:light-dark(#4c5a57,#9fb0ab);--card:light-dark(#ffffff,#16211f);--line:light-dark(#cfd8d1,#26332f);--leg:#6b2d8a;--org:#e07a1f;--red:#b3122e;--jade:#1f8a6a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#123a3f;color:#eef4ee;padding:22px 16px 18px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(30px,4.6vw,48px)/1.05 Alegreya,Georgia,serif;margin:0 0 8px}
+header p{margin:0;color:#bcd3cc;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #6fa59a;background:#1b4d52;color:#eef4ee;cursor:pointer}
+button[aria-pressed=true]{background:var(--org);border-color:var(--org);color:#1a0f05;font-weight:700}
+button:focus-visible,.pl:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.tag{font-size:14px;color:#bcd3cc}
+main{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+.mapwrap{overflow-x:auto;border-radius:12px;background:#1d4e5c;border:1px solid var(--line)}
+svg#map{display:block;width:100%;min-width:760px;height:auto}
+aside{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h2{font:700 20px/1.2 Alegreya,Georgia,serif;margin:0 0 8px}
+.card h3{font:700 22px/1.15 Alegreya,Georgia,serif;margin:0 0 6px}
+.card p{margin:0 0 8px}
+.hid{border-left:4px solid var(--red);padding:6px 10px;background:light-dark(#fbe9ec,#2a1418);border-radius:0 8px 8px 0;margin-top:6px}
+.hid b{color:var(--red)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0}
+dt{font-weight:700;color:var(--mut)}dd{margin:0}
+ul{margin:0;padding-left:18px}li{margin:4px 0}
+.gmc dt{color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* map */
+.tl{font:italic 500 15px "Alegreya Sans",sans-serif;fill:#20312a;opacity:.75}
+.lbl{font:700 15px "Alegreya Sans",sans-serif;fill:#14201e;paint-order:stroke;stroke:#f2f0e2;stroke-width:4px;stroke-linejoin:round}
+.lbl.big{font:800 19px Alegreya,serif}
+.lbl.enemy,.gm .lbl{fill:#7d0b1f}
+.ln{fill:none;stroke-linecap:round}
+.road{stroke:#4a3420;stroke-width:3;stroke-dasharray:1 0}
+.road.faint{stroke-dasharray:6 7;opacity:.8}
+.cut{stroke:#1a1a1a;stroke-width:3;stroke-dasharray:3 9}
+.enemyroute{stroke:var(--red);stroke-width:5;stroke-dasharray:14 8;opacity:.95}
+.frontier{stroke:#7d0b1f;stroke-width:2.5;stroke-dasharray:4 6;fill:#7d0b1f;fill-opacity:.07}
+.rl{font:italic 700 14px "Alegreya Sans",sans-serif;fill:#3a2a18;paint-order:stroke;stroke:#f2f0e2;stroke-width:4px;text-anchor:middle}
+.rl.enemyroute,.rl.frontier{fill:#7d0b1f}
+.pl{cursor:pointer}
+.pl.sel .mk{stroke:#fff;stroke-width:3}
+#fog{pointer-events:none}
+body.pv .gm{display:none}
+body:not(.pv) .gmhide{display:none}
+@media(prefers-reduced-motion:no-preference){.enemyroute{animation:march 2.5s linear infinite}@keyframes march{to{stroke-dashoffset:-44}}}
+</style></head><body>
+<header><div>
+<h1>The coast is ours. Past the pass, fog.</h1>
+<p>What the Legatus knows: scouted by Jehar, the Night Stalkers, the Totonacs and one proud prisoner. Tap a place for its report.</p>
+<div class="bar" id="bar"><span class="tag">Conquest of Anáhuac · Campaign Day 25 · 315 AC</span></div>
+</div></header>
+<main>
+<div>
+<div class="mapwrap">
+<svg id="map" viewBox="0 0 1000 500" role="img" aria-label="Campaign map from the Gulf coast to the Valley of Mexico">
+<defs>
+<linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#2c3438" stop-opacity=".86"/><stop offset=".44" stop-color="#2c3438" stop-opacity=".8"/><stop offset=".6" stop-color="#2c3438" stop-opacity="0"/></linearGradient>
+<pattern id="salt" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#d8ceaa"/><path d="M0 8L8 0" stroke="#b9ad86" stroke-width="1"/></pattern>
+</defs>
+<rect width="1000" height="500" fill="#1d4e5c"/>
+<path d="M0,0 L605,0 684,83 776,139 816,175 834,236 889,306 934,375 987,444 1000,462 1000,500 0,500Z" fill="#9db66a"/>
+<path d="M0,0 L560,0 650,90 720,180 740,260 780,360 830,440 860,500 0,500Z" fill="#86a35a"/>
+<path d="M0,0 L520,0 600,100 650,180 660,260 690,360 720,500 0,500Z" fill="#8f805c"/>
+<path d="M0,0 L470,0 540,110 570,200 560,300 600,420 620,500 0,500Z" fill="#b5a77a"/>
+<ellipse cx="510" cy="236" rx="62" ry="40" fill="url(#salt)"/>
+<ellipse cx="335" cy="276" rx="80" ry="58" fill="#9fa46b" opacity=".8"/>
+<path d="M20,150 L190,138 218,260 205,345 150,385 40,365 0,300 0,170Z" fill="#8fae64"/>
+<path d="M195,270 L240,262 268,330 262,410 222,420 200,360Z" fill="#7b6a4d" opacity=".85"/>
+<path d="M68,190 L150,180 176,232 160,282 122,300 96,266 70,232Z" fill="#3f93a0"/>
+<path d="M96,300 L170,294 182,318 112,330Z" fill="#3f93a0"/>
+<path d="M72,226 L97,242 L122,268 M97,242 L150,235 M97,242 L88,275" stroke="#e8e2c8" stroke-width="2" fill="none" opacity=".8"/>
+<text class="tl" x="880" y="120">Gulf</text>
+<text class="tl" x="770" y="455">Hot land</text>
+<text class="tl" x="690" y="300" transform="rotate(-70 690 300)">Foothills</text>
+<text class="tl" x="610" y="300" transform="rotate(-80 610 300)">The mountain wall</text>
+<text class="tl" x="470" y="170">High plateau</text>
+<text class="tl" x="40" y="400">Valley of the lakes</text>
+<path d="M626,180 C600,170 590,150 600,128" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 5" fill="none" opacity=".8"/>
+<text class="rl" x="600" y="118">Jehar's ceiling</text>
+<g id="lines"></g>
+<rect id="fog" class="" width="1000" height="500" fill="url(#fg)"/>
+<text class="tl" id="fogtxt" x="150" y="80" style="fill:#d9e2e2;opacity:.9">Unscouted</text>
+<g id="places"></g>
+<g transform="translate(40 462)"><path d="M0,0 H201" stroke="#14201e" stroke-width="3"/><path d="M0,-6V6M100,-4V4M201,-6V6" stroke="#14201e" stroke-width="2"/><text class="lbl" x="100" y="-10" text-anchor="middle">50 miles</text></g>
+<g transform="translate(965 40)"><path d="M0,-18 L8,8 0,2 -8,8Z" fill="#f2f0e2"/><text x="0" y="26" text-anchor="middle" style="font:700 14px sans-serif;fill:#f2f0e2">N</text></g>
+</svg>
+</div>
+<div class="key" id="key"></div>
+</div>
+<aside id="side"></aside>
+</main>
+<script>
+{
+const GM=false, D={"places": [{"id": "quia", "name": "Quiahuiztlan", "x": 808, "y": 175, "kind": "ally", "lx": -12, "ly": 5, "a": "end", "note": "Cliff town above the roadstead, confederacy member. Two riders hidden nearby to meet the convoy, due around Day 30."}, {"id": "road", "name": "The roadstead", "x": 852, "y": 160, "kind": "sea", "lx": 12, "ly": 5, "a": "start", "note": "Open anchorage, sheltered east and south, open to the northers. Fleet sailed Day 6, a day before the gale that would have wrecked it."}, {"id": "cemp", "name": "Cempoala", "x": 813, "y": 239, "kind": "legion", "lx": -16, "ly": 6, "a": "end", "big": 1, "note": "Legion base and Xicomecoatl's capital, 20,000+ people. Core earth-and-palisade circuit complete Day 25; temple and granary strongpoints. Chimalpopoca held here; about 445 prisoners laboring."}, {"id": "tiza", "name": "Tizapantzinco", "x": 724, "y": 347, "kind": "fort", "lx": 0, "ly": 26, "a": "middle", "note": "Imperial garrison fort on a river rock, stormed Day 22. Held by about 400 Totonacs under Tenamaztli. Graznak: holds against raiders, not an army. Night trap fought on the open ground to its north."}, {"id": "burn", "name": "Raided villages", "x": 772, "y": 300, "kind": "burn", "lx": 12, "ly": 5, "a": "start", "note": "Burned Day 16 by the Tizapantzinco garrison. About 140 taken for the altars; 131 recovered by the cavalry on Day 20."}, {"id": "burn2", "name": "", "x": 796, "y": 322, "kind": "burn", "note": "Second raided village, Day 16."}, {"id": "freed", "name": "Captives freed", "x": 640, "y": 372, "kind": "event", "lx": 0, "ly": 20, "a": "middle", "note": "Day 20: 300 Companion cavalry and one mage destroyed the captive escort on the western road. One rider and seven horses lost."}, {"id": "xal", "name": "Foothill towns", "x": 679, "y": 214, "kind": "neutral", "lx": 0, "ly": 24, "a": "middle", "note": "Prosperous way-towns on the mountain road, seen from Jehar on Day 3. Not yet contacted."}, {"id": "pass", "name": "Cold pass", "x": 626, "y": 196, "kind": "terrain", "lx": 4, "ly": -12, "a": "middle", "note": "Above about 8,000 feet: night frost, wind. The legion has almost no cold-weather kit; Totonac quilted cotton can be bought. The edge of Jehar's endurance."}, {"id": "salt", "name": "Salt basin", "x": 513, "y": 236, "kind": "terrain", "lx": 0, "ly": -46, "a": "middle", "note": "Pale brackish pans: no fodder, no water for draft teams. Men, beasts and engines cross only on what they carry. Beyond sea-fed supply range."}, {"id": "tlax", "name": "Tlaxcala", "x": 332, "y": 272, "kind": "unknown", "lx": 0, "ly": -18, "a": "middle", "note": "The highland republic that never knelt. Reported, not seen; position approximate. Chimalpopoca: \"hates you as it hates us.\""}, {"id": "lake", "name": "The lake city", "x": 97, "y": 242, "kind": "enemy", "lx": 0, "ly": -30, "a": "middle", "big": 1, "note": "Glimpsed from Jehar at the limit of sight on Day 3: lakes, causeway lines, a vast pale city in the water. The Great Speaker's seat."}, {"id": "orz", "name": "Great peak", "x": 587, "y": 353, "kind": "peak", "lx": 0, "ly": -20, "a": "middle", "note": "The snow-crowned volcano that commands the western horizon from the coast."}, {"id": "cofre", "name": "", "x": 618, "y": 226, "kind": "peak", "note": "Northern pass volcano."}, {"id": "popo", "name": "", "x": 232, "y": 356, "kind": "peak", "note": "Smoking volcano on the valley rim."}, {"id": "izta", "name": "", "x": 226, "y": 311, "kind": "peak", "note": "Valley-rim volcano."}, {"id": "mal", "name": "", "x": 386, "y": 298, "kind": "peak", "note": "Lone volcano near Tlaxcala."}], "lines": [{"d": "M808,175 L813,239 C826,280 842,320 860,382", "cls": "road", "label": "Coast road", "lx": 868, "ly": 345}, {"d": "M813,239 C760,222 720,214 679,214 L626,196 L513,236", "cls": "road"}, {"d": "M513,236 C440,232 380,236 300,238 S170,240 120,242", "cls": "road faint", "label": "Road west, glimpsed only", "lx": 340, "ly": 228}, {"d": "M813,239 L772,300 L724,347 C690,360 665,368 640,372 L590,388", "cls": "road"}, {"d": "M813,239 C760,222 720,214 679,214 L640,201", "cls": "cut", "label": "Relay burned", "lx": 748, "ly": 200}], "status": [["Day", "25 of the dry season; rains around Day 180"], ["Supply", "47 days, plus Totonac provisioning covering about half"], ["Legion dead", "79 so far"], ["Jehar", "Flies again around Day 27"], ["Convoy", "Due around Day 30"], ["Tizapantzinco", "About 400 Totonac garrison"], ["Prisoners", "About 445 laboring; Chimalpopoca's request pending"]], "intel": ["The Great Speaker's council is split: some would wait, \"the lord of Iztapalapa\" would fight.", "Their armies march after harvest and go home to plant.", "\"They will meet you where the land loves them,\" not on the coast.", "Jaguar-pelt warriors fight in the dark nearly as well as the Night Stalkers.", "Their war bows outrange the briefing; Jehar can be hit.", "Inland merchants crowd Cempoala's market, buying little."]}, NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const gL=document.getElementById('lines'), gP=document.getElementById('places'), side=document.getElementById('side');
+for(const l of D.lines){
+  const g=el('g',{class:l.gm?'gm':''},gL);
+  el('path',{d:l.d,class:'ln '+l.cls},g);
+  if(l.label){const t=el('text',{x:l.lx,y:l.ly,class:'rl '+l.cls},g);t.textContent=l.label}
+}
+const shape={
+ legion:g=>el('rect',{x:-11,y:-11,width:22,height:22,fill:'#6b2d8a',stroke:'#e07a1f','stroke-width':4,class:'mk'},g),
+ fort:g=>el('rect',{x:-9,y:-9,width:18,height:18,fill:'#1f8a6a',stroke:'#e07a1f','stroke-width':3,class:'mk',transform:'rotate(45)'},g),
+ ally:g=>el('circle',{r:8,fill:'#1f8a6a',stroke:'#f2f0e2','stroke-width':2,class:'mk'},g),
+ sea:g=>el('circle',{r:7,fill:'#1d4e5c',stroke:'#f2f0e2','stroke-width':2.5,class:'mk'},g),
+ enemy:g=>el('path',{d:'M0,-10 L10,0 0,10 -10,0Z',fill:'#b3122e',stroke:'#f2f0e2','stroke-width':2,class:'mk'},g),
+ seam:g=>el('circle',{r:8,fill:'none',stroke:'#b3122e','stroke-width':3,'stroke-dasharray':'3 3',class:'mk'},g),
+ unknown:g=>el('circle',{r:11,fill:'#6d7477',stroke:'#f2f0e2','stroke-width':2,'stroke-dasharray':'4 3',class:'mk'},g),
+ neutral:g=>el('circle',{r:6,fill:'#d9cf9e',stroke:'#3a2a18','stroke-width':2,class:'mk'},g),
+ terrain:g=>el('circle',{r:5,fill:'#f2f0e2',stroke:'#3a2a18','stroke-width':2,class:'mk'},g),
+ burn:g=>el('path',{d:'M0,-10 C6,-3 8,3 0,9 C-8,3 -6,-3 0,-10Z',fill:'#e05a1f',stroke:'#5a1505','stroke-width':1.5,class:'mk'},g),
+ event:g=>el('path',{d:'M-7,-7 L7,7 M7,-7 L-7,7',stroke:'#3a2a18','stroke-width':3.5,class:'mk'},g),
+ event2:g=>el('path',{d:'M-7,-7 L7,7 M7,-7 L-7,7',stroke:'#b3122e','stroke-width':3.5,class:'mk'},g),
+ peak:g=>{el('path',{d:'M-14,10 L0,-14 14,10Z',fill:'#6b5a3e',stroke:'#3a2a18','stroke-width':1.5,class:'mk'},g);el('path',{d:'M-5,-5 L0,-14 5,-5 2,-7 0,-4 -2,-7Z',fill:'#fbfbf6'},g)}
+};
+let sel=null;
+const info=document.createElement('section');info.className='card';info.id='info';
+info.innerHTML='<h3>'+(GM?'The true board':'Scout reports')+'</h3><p>'+(GM?'Click a place for what Nick knows and, in red, what he does not.':'Tap a place on the map for what your people have learned there.')+'</p>';
+side.appendChild(info);
+function show(p,g){
+  if(sel)sel.classList.remove('sel');sel=g;g.classList.add('sel');
+  let h='<h3>'+esc(p.name||'—')+'</h3>';
+  if(p.note)h+='<p>'+esc(p.note)+'</p>';
+  if(GM&&p.hid)h+='<div class="hid gm"><b>Hidden.</b> '+esc(p.hid)+'</div>';
+  info.innerHTML=h;
+}
+for(const p of D.places){
+  const g=el('g',{class:'pl '+p.kind+(p.gmo?' gm':''),transform:`translate(${p.x} ${p.y})`,tabindex:0,role:'button','aria-label':p.name||p.kind},gP);
+  shape[p.kind](g);
+  if(p.name){const t=el('text',{x:p.lx||0,y:p.ly||0,'text-anchor':p.a||'start',class:'lbl'+(p.big?' big':'')+(p.kind==='enemy'?' enemy':'')},g);t.textContent=p.name}
+  g.addEventListener('click',()=>show(p,g));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(p,g)}});
+}
+const rows=a=>a.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('');
+const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');
+let s='<section class="card"><h2>The legion</h2><dl>'+rows(D.status)+'</dl></section>';
+s+='<section class="card"><h2>'+(GM?'What Nick has learned':'What the prisoner and the scouts say')+'</h2><ul>'+li(D.intel)+'</ul></section>';
+if(GM){
+  s+='<section class="card gm gmc"><h2>Hidden clocks</h2><dl>'+rows(D.clocks)+'</dl></section>';
+  s+='<section class="card gm"><h2>Hidden state</h2><ul>'+li(D.state)+'</ul></section>';
+}
+side.insertAdjacentHTML('beforeend',s);
+const keys=[['#6b2d8a','Legion'],['#1f8a6a','Totonac ally'],['#b3122e','Triple Alliance'],['#6d7477','Reported, unseen'],['#e05a1f','Burned']];
+if(GM)keys.push(['#7d0b1f','Red: hidden from Nick']);
+document.getElementById('key').innerHTML=keys.map(([c,t])=>'<span><i style="background:'+c+'"></i>'+esc(t)+'</span>').join('');
+if(GM){
+  const b=document.createElement('button');b.type='button';b.id='pv';b.setAttribute('aria-pressed','false');b.textContent="Show Nick's view";
+  b.addEventListener('click',()=>{const on=document.body.classList.toggle('pv');b.setAttribute('aria-pressed',on);b.textContent=on?'Show the true board':"Show Nick's view";if(sel&&sel.classList.contains('gm')){sel.classList.remove('sel');sel=null}});
+  document.getElementById('bar').prepend(b);
+  document.getElementById('fogtxt').classList.add('gmhide');
+}else{
+  document.getElementById('fogtxt').style.display='';
+}
+}
+</script>
+</body></html>
