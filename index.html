@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wargames</title>
+<meta name="claude:search" content="A hub of fantasy wargame campaigns and battle simulations: maps, after-action battle records and game master boards.">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef1ea,#0e1716);--ink:light-dark(#14201e,#e6ece4);--mut:light-dark(#4c5a57,#9fb0ab);--card:light-dark(#fff,#16211f);--line:light-dark(#cfd8d1,#26332f)}
@@ -7,34 +8,48 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif}
 header{background:#123a3f;color:#eef4ee;padding:40px 24px 34px}
 h1{font:800 clamp(34px,5vw,52px)/1.05 Alegreya,Georgia,serif;margin:0 0 10px}
-header p{margin:0;color:#bcd3cc;max-width:62ch}
-main{padding:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;max-width:1240px}
+header p{margin:0;color:#bcd3cc;max-width:66ch}
+h2{font:800 28px/1.1 Alegreya,Georgia,serif;margin:28px 24px 0;max-width:1240px}
+main{padding:16px 24px 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;max-width:1240px}
 .card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0 0 18px}
 .card:hover,.card:focus-visible{border-color:#e07a1f;outline:none}
 .band{background:#6b2d8a;color:#f6eefa;padding:12px 18px;display:flex;justify-content:space-between;font-weight:700;border-bottom:4px solid #e07a1f}
+.sims .band{background:#1b4d52}
 .st{background:#e07a1f;color:#1a0f05;border-radius:6px;padding:0 8px}
-.card h2{font:800 28px/1.1 Alegreya,Georgia,serif;margin:16px 18px 4px}
+.card h3{font:800 28px/1.1 Alegreya,Georgia,serif;margin:16px 18px 4px}
 .card p{margin:0 18px 8px}.sub{color:var(--mut)}.lt{border-left:3px solid #e07a1f;padding-left:10px}
 .go{display:inline-block;margin:6px 18px 0;font-weight:700;color:#b85d10}
 </style></head><body><style>
-.ws{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.ws{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
 .ws-side{background:#08201f;color:#cfe2dc;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;font-family:'Alegreya Sans',system-ui,sans-serif}
 .ws-brand{display:block;font:800 26px/1.1 Alegreya,Georgia,serif;color:#f2efe2;text-decoration:none;padding:4px 10px 14px}
-.ws-h{font-size:13px;color:#86a59c;padding:10px 10px 6px}
-.ws-c{display:block;text-decoration:none;color:#dce9e4;padding:10px;border-radius:8px;margin-bottom:4px;border-left:4px solid transparent}
+.ws-h{font-size:13px;color:#86a59c;padding:12px 10px 6px;text-transform:uppercase;letter-spacing:.06em}
+.ws-c{display:block;text-decoration:none;color:#dce9e4;padding:9px 10px;border-radius:8px;margin-bottom:3px;border-left:4px solid transparent}
 .ws-c b{display:block;font-size:16px}.ws-c span{font-size:13px;color:#8fb0a6}
 .ws-c:hover{background:#123a3f}.ws-c.on{background:#123a3f;border-left-color:#e07a1f}
-.ws-tabs{background:#0b2a2e;padding:6px 16px;display:flex;gap:8px;flex-wrap:wrap;font:500 15px 'Alegreya Sans',system-ui,sans-serif;position:sticky;top:0;z-index:5}
+.ws-sub{margin:0 0 8px 14px;padding-left:8px;border-left:1px solid #2a4c4a}
+.ws-sub a{display:block;color:#cfe2dc;text-decoration:none;padding:5px 8px;border-radius:6px;font-size:15px}
+.ws-sub a:hover{background:#123a3f}.ws-sub a.on{color:#1a0f05;background:#e07a1f;font-weight:700}
+.ws-tabs{background:#0b2a2e;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:500 15px 'Alegreya Sans',system-ui,sans-serif;position:sticky;top:0;z-index:5}
 .ws-tabs a{color:#cfe2dc;text-decoration:none;padding:8px 12px;border-radius:6px}
 .ws-tabs a.on{color:#1a0f05;background:#e07a1f;font-weight:700}
 .ws-tabs .ws-t{color:#f2efe2;font-weight:700;padding:8px 12px 8px 0;margin-right:4px}
+.ws-tabs .ws-sep{flex:1}
+.ws-tabs .ws-cm{font-size:14px;color:#8fb0a6;padding:8px 4px}
+.ws-tabs a.ws-p{font-size:14px;padding:6px 10px;border:1px solid #2f5a56}
+.ws-tabs a.ws-p.on{border-color:#e07a1f}
 .ws-pane{min-width:0}
-@media(max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}.ws-side{position:static;height:auto;display:flex;gap:6px;overflow-x:auto;align-items:center;padding:8px}
-.ws-brand{font-size:20px;padding:4px 8px}.ws-h{display:none}.ws-c{flex:none;margin:0;padding:6px 10px}.ws-c span{display:none}}
-</style><div class="ws"><nav class="ws-side" aria-label="Campaigns"><a class="ws-brand" href="index.html">Wargames</a><div class="ws-h">Campaigns</div><a class="ws-c" href="anahuac/index.html"><b>Anáhuac</b><span>Active · Campaign Day 39</span></a></nav><div class="ws-pane">
-<header><h1>Wargames</h1><p>Running campaigns and their battles. Each campaign has its map, its battle record and sealed GM views. Updated as turns resolve.</p></header>
-<main><a class="card" href="anahuac/index.html">
-<div class="band"><span class="st">Active</span><span>Campaign Day 39</span></div>
-<h2>Conquest of Anáhuac</h2><p class="sub">The Legion of the Dragon against the Aztec Triple Alliance, 315 AC</p>
-<p><b>Commanding:</b> Nick, as Legatus Nykolaz &quot;the Miser&quot;</p><p class="lt">The Legatus marches on Cuetlaxtlan with 5,000 men and 2,800 Totonacs. Battle at dawn, Day 39.</p>
-<span class="go">Open the campaign</span></a></main></div></div></body></html>
+@media(max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}.ws-side{position:static;height:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px}
+.ws-brand{font-size:20px;padding:4px 8px}.ws-h{display:none}.ws-c{flex:none;margin:0;padding:6px 10px}.ws-c span{display:none}.ws-sub{display:none}}
+</style><div class="ws"><nav class="ws-side" aria-label="Campaigns and battle sims"><a class="ws-brand" href="index.html">Wargames</a><div class="ws-h">Campaigns</div><a class="ws-c" href="anahuac/index.html"><b>Anáhuac</b><span>Active · Campaign Day 39</span></a><a class="ws-c" href="yiti/index.html"><b>Yi Ti</b><span>Active · Day ~40</span></a><div class="ws-h">Battle sims</div><a class="ws-c" href="khyzai/index.html"><b>Khyzai Fords</b><span>Finished · 5 commanders</span></a><a class="ws-c" href="demon-road/index.html"><b>Demon Road</b><span>Finished · 3 commanders</span></a><a class="ws-c" href="yunkai/index.html"><b>Yunkai</b><span>Finished · 2 commanders</span></a><a class="ws-c" href="naval/index.html"><b>Volantene fleet</b><span>Finished · 2 commanders</span></a><a class="ws-c" href="faceless-night/index.html"><b>Faceless Night</b><span>Finished · 3 battles</span></a><a class="ws-c" href="legion/index.html"><b>Legion of the Dragon</b><span>Finished · 5 operations</span></a></nav><div class="ws-pane">
+<header><h1>Wargames</h1><p>Running campaigns and every battle sim we have played. Each has its map, its battle record and a GM board. Campaigns still in play keep their GM boards sealed; finished sims are open.</p></header>
+<h2>Campaigns in play</h2><main><a class="card" href="anahuac/index.html"><div class="band"><span class="st">Active</span><span>Campaign Day 39</span></div>
+<h3>Conquest of Anáhuac</h3><p class="sub">The Legion of the Dragon against the Aztec Triple Alliance, 315 AC</p><p><b>Commanding:</b> Nick, as Legatus Nykolaz &quot;the Miser&quot;</p><p class="lt">The Legatus marches on Cuetlaxtlan with 5,000 men and 2,800 Totonacs. Battle at dawn, Day 39.</p><span class="go">Open the campaign</span></a><a class="card" href="yiti/index.html"><div class="band"><span class="st">Active</span><span>Day ~40</span></div>
+<h3>The Thrust on Yi Ti</h3><p class="sub">The Legion of the Dragon takes and holds Lin-Yi against Khoshan, 315 AC</p><p><b>Commanding:</b> Nick, as Legatus Nykolaz &quot;the Miser&quot;</p><p class="lt">Lin-Yi stormed on Day 11 and held since. The storm reversed in the trough. About 7,300 inside against just under 40,000.</p><span class="go">Open the campaign</span></a></main>
+<h2>Battle sims</h2><main class="sims"><a class="card" href="khyzai/index.html"><div class="band"><span class="st">Finished</span><span>5 commanders</span></div>
+<h3>Battle of Khyzai Fords</h3><p class="sub">River crossing on the Skahazadhan, forty miles from Meereen. Five commanders, one battlefield.</p><p><b>Commanders:</b> Nick, Dylan, Jacky, Alex, Zach</p><p class="lt">All five took the fords. Dylan destroyed the enemy army and turned its cavalry; Alex shattered it efficiently; Nick won safely and let it go; Zach found the best ground and used half his army; Jacky won by force and paid for it.</p><span class="go">Compare the runs</span></a><a class="card" href="demon-road/index.html"><div class="band"><span class="st">Finished</span><span>3 commanders</span></div>
+<h3>The Retreat from the Demon Road</h3><p class="sub">Fighting withdrawal after the Windblown betrayal. Three commanders.</p><p><b>Commanders:</b> Dylan, Nick, Zach</p><p class="lt">Dylan turned the ambush into a strategic win and kept everyone who mattered. Zach held a canyon for twenty hours and brought relief, but handed the enemy two hostages. Nick won and lost Caraxes, Barristan and most of the Sixty.</p><span class="go">Compare the runs</span></a><a class="card" href="yunkai/index.html"><div class="band"><span class="st">Finished</span><span>2 commanders</span></div>
+<h3>The Betrayal at Yunkai</h3><p class="sub">A midnight betrayal in the camp, then the storm of the city. Two commanders.</p><p><b>Commanders:</b> Dylan, Nick</p><p class="lt">Both held the camp, killed or took Daario and took the city. Dylan won the campaign too: he sealed the harbor and broke the Yunkish army with terror. Nick won the battle and let the news escape by sea.</p><span class="go">Compare the runs</span></a><a class="card" href="naval/index.html"><div class="band"><span class="st">Finished</span><span>2 commanders</span></div>
+<h3>The Volantene Naval Response</h3><p class="sub">Fleet action at the mouth of Slaver&#x27;s Bay, 299 AC. Two commanders.</p><p><b>Commanders:</b> Dylan, Nick</p><p class="lt">Both delegated to Salahor. Dylan turned the storm into a weapon and destroyed the fleet. Nick fought a sound defensive battle that repelled the invasion and let most of the fleet, the Triarch and the polybolos secret go home.</p><span class="go">Compare the runs</span></a><a class="card" href="faceless-night/index.html"><div class="band"><span class="st">Finished</span><span>3 battles</span></div>
+<h3>The Faceless Night</h3><p class="sub">Three battles, 300-305 AC, testing the army with the Emperor struck down. Dylan only.</p><p><b>Commander:</b> Dylan</p><p class="lt">Victory every time, by luck in 300 AC, by design in 302 AC, and under maximum stress in 305 AC. The army can survive the Emperor&#x27;s incapacitation. It cannot yet survive his death.</p><span class="go">Compare the runs</span></a><a class="card" href="legion/index.html"><div class="band"><span class="st">Finished</span><span>5 operations</span></div>
+<h3>The Legion of the Dragon</h3><p class="sub">Nick as Legatus Nykolaz &quot;the Miser&quot;: five independent commands, 303-308 AC.</p><p><b>Commander:</b> Nick</p><p class="lt">An elite defensive commander: three outstanding operations on the defense or the set piece (4.5-4.8), a strong but costly siege of Qarth, and one strategic disaster in the highlands when pride overrode counsel.</p><span class="go">Compare the runs</span></a></main></div></div></body></html>

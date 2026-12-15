@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Faceless Night</title><meta name="claude:search" content="Overview of a fantasy wargame scenario comparing how different commanders played the same battle: outcomes, losses and key decisions.">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1ea,#0e1716);--ink:light-dark(#14201e,#e6ece4);--mut:light-dark(#4c5a57,#9fb0ab);--card:light-dark(#fff,#16211f);--line:light-dark(#cfd8d1,#26332f);--org:#e07a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif}
+header{background:#123a3f;color:#eef4ee;padding:28px 20px 22px}
+header>div,main{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,4.8vw,50px)/1.05 Alegreya,Georgia,serif;margin:0 0 10px}
+header p{margin:0 0 6px;color:#bcd3cc;max-width:78ch}
+main{padding:20px}
+h2{font:800 26px/1.15 Alegreya,Georgia,serif;margin:26px 0 10px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:700}
+td a,th a{color:#b85d10;font-weight:700}
+td:last-child{white-space:nowrap}
+.verdict{border-left:4px solid var(--org);padding:8px 14px;background:var(--card);border-radius:0 10px 10px 0;max-width:90ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cc h3{font:800 24px/1.1 Alegreya,Georgia,serif;margin:0 0 4px}
+.cc .r{color:var(--mut);margin:0 0 8px}
+.cc p{margin:0 0 8px}.cc ul{margin:6px 0 10px;padding-left:18px}.cc li{margin:4px 0}
+.cc .st{border-left:3px solid var(--org);padding-left:10px;color:var(--mut)}
+.cc .go{display:inline-block;margin-top:4px;font-weight:700;color:#b85d10}
+.note{font-size:14px;color:var(--mut)}
+</style></head><body><style>
+.ws{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.ws-side{background:#08201f;color:#cfe2dc;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;font-family:'Alegreya Sans',system-ui,sans-serif}
+.ws-brand{display:block;font:800 26px/1.1 Alegreya,Georgia,serif;color:#f2efe2;text-decoration:none;padding:4px 10px 14px}
+.ws-h{font-size:13px;color:#86a59c;padding:12px 10px 6px;text-transform:uppercase;letter-spacing:.06em}
+.ws-c{display:block;text-decoration:none;color:#dce9e4;padding:9px 10px;border-radius:8px;margin-bottom:3px;border-left:4px solid transparent}
+.ws-c b{display:block;font-size:16px}.ws-c span{font-size:13px;color:#8fb0a6}
+.ws-c:hover{background:#123a3f}.ws-c.on{background:#123a3f;border-left-color:#e07a1f}
+.ws-sub{margin:0 0 8px 14px;padding-left:8px;border-left:1px solid #2a4c4a}
+.ws-sub a{display:block;color:#cfe2dc;text-decoration:none;padding:5px 8px;border-radius:6px;font-size:15px}
+.ws-sub a:hover{background:#123a3f}.ws-sub a.on{color:#1a0f05;background:#e07a1f;font-weight:700}
+.ws-tabs{background:#0b2a2e;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:500 15px 'Alegreya Sans',system-ui,sans-serif;position:sticky;top:0;z-index:5}
+.ws-tabs a{color:#cfe2dc;text-decoration:none;padding:8px 12px;border-radius:6px}
+.ws-tabs a.on{color:#1a0f05;background:#e07a1f;font-weight:700}
+.ws-tabs .ws-t{color:#f2efe2;font-weight:700;padding:8px 12px 8px 0;margin-right:4px}
+.ws-tabs .ws-sep{flex:1}
+.ws-tabs .ws-cm{font-size:14px;color:#8fb0a6;padding:8px 4px}
+.ws-tabs a.ws-p{font-size:14px;padding:6px 10px;border:1px solid #2f5a56}
+.ws-tabs a.ws-p.on{border-color:#e07a1f}
+.ws-pane{min-width:0}
+@media(max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}.ws-side{position:static;height:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px}
+.ws-brand{font-size:20px;padding:4px 8px}.ws-h{display:none}.ws-c{flex:none;margin:0;padding:6px 10px}.ws-c span{display:none}.ws-sub{display:none}}
+</style><div class="ws"><nav class="ws-side" aria-label="Campaigns and battle sims"><a class="ws-brand" href="../index.html">Wargames</a><div class="ws-h">Campaigns</div><a class="ws-c" href="../anahuac/index.html"><b>Anáhuac</b><span>Active · Campaign Day 39</span></a><a class="ws-c" href="../yiti/index.html"><b>Yi Ti</b><span>Active · Day ~40</span></a><div class="ws-h">Battle sims</div><a class="ws-c" href="../khyzai/index.html"><b>Khyzai Fords</b><span>Finished · 5 commanders</span></a><a class="ws-c" href="../demon-road/index.html"><b>Demon Road</b><span>Finished · 3 commanders</span></a><a class="ws-c" href="../yunkai/index.html"><b>Yunkai</b><span>Finished · 2 commanders</span></a><a class="ws-c" href="../naval/index.html"><b>Volantene fleet</b><span>Finished · 2 commanders</span></a><a class="ws-c on" href="../faceless-night/index.html"><b>Faceless Night</b><span>Finished · 3 battles</span></a><div class="ws-sub"><a class="" href="../faceless-night/dylan/index.html">Dylan</a></div><a class="ws-c" href="../legion/index.html"><b>Legion of the Dragon</b><span>Finished · 5 operations</span></a></nav><div class="ws-pane"><nav class="ws-tabs" aria-label="Scenario"><span class="ws-t">Faceless Night</span><a class="on" href="index.html">Overview</a><span class="ws-sep"></span><span class="ws-cm">Battle sim:</span><a class="ws-p" href="dylan/index.html">Dylan</a></nav>
+<header><div><h1>The Faceless Night</h1><p>A stress test set by the adjudicator after four scenarios: what happens when you are not there? Three battles across six years, each opening with Daemon incapacitated.</p><p><b>Sides.</b> Daemon&#x27;s army against the Ghiscari coalition (300 AC), Khal Drogo&#x27;s khalasar (302 AC), and Viserys with Sōnar and the Golden Company (305 AC).</p></div></header>
+<main><h2>The three battles</h2>
+<div class="tw"><table><thead><tr><th scope="col">Battle</th><th scope='col'>Who commanded</th><th scope='col'>Outcome</th><th scope='col'>Own losses</th><th scope='col'>Enemy</th><th scope='col'>Resilience grade</th></tr></thead><tbody><tr><th scope="row"><a href="dylan/battles.html#sands">Yellow Sands, 300 AC</a></th><td>Barristan, improvised</td><td>Narrow victory</td><td>~1,300 dead</td><td>~15,000 dead, 8,000 captured</td><td>D+</td></tr><tr><th scope="row"><a href="dylan/battles.html#painted">Painted Mountains, 302 AC</a></th><td>Barristan, by protocol</td><td>Decisive victory</td><td>~2,035 dead</td><td>Khalasar broken; Drogo killed</td><td>A-</td></tr><tr><th scope="row"><a href="dylan/battles.html#volantis">Volantis, 304-305 AC</a></th><td>Valyros</td><td>Costly victory</td><td>~1,100 dead; Barristan captured</td><td>Golden Company destroyed; Viserys killed</td><td>B+</td></tr></tbody></table></div>
+<h2>Verdict</h2><p class="verdict">Victory every time, by luck in 300 AC, by design in 302 AC, and under maximum stress in 305 AC. The army can survive the Emperor&#x27;s incapacitation. It cannot yet survive his death.</p>
+<h2>How the army fared without him</h2><div class="grid"><article class="cc"><h3>Dylan</h3><p class="r">Three victories: narrow, decisive, costly</p><p>The adjudicator&#x27;s test of the army without its Emperor. In 300 AC there was no succession order and Barristan improvised the win. Reforms followed: in 302 AC the protocol worked and Valyros killed Drogo. In 305 AC both Daemon and Barristan were removed and Valyros commanded the whole night battle at Volantis, and won.</p><p><b>Key decisions</b></p><ul><li>Before the test: led the flanking charge personally at Yellow Sands.</li><li>After it: wrote a succession protocol: Barristan, then Valyros.</li><li>Trained subordinates for independent command: Valyros, Morghaz, Khrazz under control.</li></ul><p class="st">Command resilience grade rose from D+ to A- to B+. The army can survive the Emperor&#x27;s incapacitation; the empire could not yet survive his death.</p><a class="go" href="dylan/index.html">Map, battles and GM board</a></article></div>
+<p class="note" style="margin-top:20px">Built from the game logs only. Ratings are the adjudicator&#x27;s. Where a log is vague about positions, maps draw them as approximate and say so.</p>
+</main></div></div></body></html>

@@ -55,21 +55,28 @@ body.pv .gm{display:none}
 body:not(.pv) .gmhide{display:none}
 @media(prefers-reduced-motion:no-preference){.enemyroute{animation:march 2.5s linear infinite}@keyframes march{to{stroke-dashoffset:-44}}}
 </style></head><body><style>
-.ws{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.ws{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
 .ws-side{background:#08201f;color:#cfe2dc;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;font-family:'Alegreya Sans',system-ui,sans-serif}
 .ws-brand{display:block;font:800 26px/1.1 Alegreya,Georgia,serif;color:#f2efe2;text-decoration:none;padding:4px 10px 14px}
-.ws-h{font-size:13px;color:#86a59c;padding:10px 10px 6px}
-.ws-c{display:block;text-decoration:none;color:#dce9e4;padding:10px;border-radius:8px;margin-bottom:4px;border-left:4px solid transparent}
+.ws-h{font-size:13px;color:#86a59c;padding:12px 10px 6px;text-transform:uppercase;letter-spacing:.06em}
+.ws-c{display:block;text-decoration:none;color:#dce9e4;padding:9px 10px;border-radius:8px;margin-bottom:3px;border-left:4px solid transparent}
 .ws-c b{display:block;font-size:16px}.ws-c span{font-size:13px;color:#8fb0a6}
 .ws-c:hover{background:#123a3f}.ws-c.on{background:#123a3f;border-left-color:#e07a1f}
-.ws-tabs{background:#0b2a2e;padding:6px 16px;display:flex;gap:8px;flex-wrap:wrap;font:500 15px 'Alegreya Sans',system-ui,sans-serif;position:sticky;top:0;z-index:5}
+.ws-sub{margin:0 0 8px 14px;padding-left:8px;border-left:1px solid #2a4c4a}
+.ws-sub a{display:block;color:#cfe2dc;text-decoration:none;padding:5px 8px;border-radius:6px;font-size:15px}
+.ws-sub a:hover{background:#123a3f}.ws-sub a.on{color:#1a0f05;background:#e07a1f;font-weight:700}
+.ws-tabs{background:#0b2a2e;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:500 15px 'Alegreya Sans',system-ui,sans-serif;position:sticky;top:0;z-index:5}
 .ws-tabs a{color:#cfe2dc;text-decoration:none;padding:8px 12px;border-radius:6px}
 .ws-tabs a.on{color:#1a0f05;background:#e07a1f;font-weight:700}
 .ws-tabs .ws-t{color:#f2efe2;font-weight:700;padding:8px 12px 8px 0;margin-right:4px}
+.ws-tabs .ws-sep{flex:1}
+.ws-tabs .ws-cm{font-size:14px;color:#8fb0a6;padding:8px 4px}
+.ws-tabs a.ws-p{font-size:14px;padding:6px 10px;border:1px solid #2f5a56}
+.ws-tabs a.ws-p.on{border-color:#e07a1f}
 .ws-pane{min-width:0}
-@media(max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}.ws-side{position:static;height:auto;display:flex;gap:6px;overflow-x:auto;align-items:center;padding:8px}
-.ws-brand{font-size:20px;padding:4px 8px}.ws-h{display:none}.ws-c{flex:none;margin:0;padding:6px 10px}.ws-c span{display:none}}
-</style><div class="ws"><nav class="ws-side" aria-label="Campaigns"><a class="ws-brand" href="../index.html">Wargames</a><div class="ws-h">Campaigns</div><a class="ws-c on" href="../anahuac/index.html"><b>Anáhuac</b><span>Active · Campaign Day 39</span></a></nav><div class="ws-pane"><nav class="ws-tabs" aria-label="Campaign views"><span class="ws-t">Anáhuac</span><a class="on" href="index.html">Map</a><a class="" href="battles.html">Battles</a><a class="" href="gm.html">GM board</a><a class="" href="gm-battles.html">GM battles</a></nav>
+@media(max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}.ws-side{position:static;height:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px}
+.ws-brand{font-size:20px;padding:4px 8px}.ws-h{display:none}.ws-c{flex:none;margin:0;padding:6px 10px}.ws-c span{display:none}.ws-sub{display:none}}
+</style><div class="ws"><nav class="ws-side" aria-label="Campaigns and battle sims"><a class="ws-brand" href="../index.html">Wargames</a><div class="ws-h">Campaigns</div><a class="ws-c on" href="../anahuac/index.html"><b>Anáhuac</b><span>Active · Campaign Day 39</span></a><a class="ws-c" href="../yiti/index.html"><b>Yi Ti</b><span>Active · Day ~40</span></a><div class="ws-h">Battle sims</div><a class="ws-c" href="../khyzai/index.html"><b>Khyzai Fords</b><span>Finished · 5 commanders</span></a><a class="ws-c" href="../demon-road/index.html"><b>Demon Road</b><span>Finished · 3 commanders</span></a><a class="ws-c" href="../yunkai/index.html"><b>Yunkai</b><span>Finished · 2 commanders</span></a><a class="ws-c" href="../naval/index.html"><b>Volantene fleet</b><span>Finished · 2 commanders</span></a><a class="ws-c" href="../faceless-night/index.html"><b>Faceless Night</b><span>Finished · 3 battles</span></a><a class="ws-c" href="../legion/index.html"><b>Legion of the Dragon</b><span>Finished · 5 operations</span></a></nav><div class="ws-pane"><nav class="ws-tabs" aria-label="Campaign views"><span class="ws-t">Anáhuac</span><a class="on" href="index.html">Map</a><a class="" href="battles.html">Battles</a><a class="" href="gm.html">GM board</a><a class="" href="gm-battles.html">GM battles</a></nav>
 <header><div>
 <h1>Dawn at Cuetlaxtlan</h1>
 <p>What the Legatus knows: scouted by Jehar, the Night Stalkers, the Totonacs and one proud prisoner. Tap a place for its report.</p>

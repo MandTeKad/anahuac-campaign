@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Betrayal at Yunkai</title><meta name="claude:search" content="Overview of a fantasy wargame scenario comparing how different commanders played the same battle: outcomes, losses and key decisions.">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1ea,#0e1716);--ink:light-dark(#14201e,#e6ece4);--mut:light-dark(#4c5a57,#9fb0ab);--card:light-dark(#fff,#16211f);--line:light-dark(#cfd8d1,#26332f);--org:#e07a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif}
+header{background:#123a3f;color:#eef4ee;padding:28px 20px 22px}
+header>div,main{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,4.8vw,50px)/1.05 Alegreya,Georgia,serif;margin:0 0 10px}
+header p{margin:0 0 6px;color:#bcd3cc;max-width:78ch}
+main{padding:20px}
+h2{font:800 26px/1.15 Alegreya,Georgia,serif;margin:26px 0 10px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:700}
+td a,th a{color:#b85d10;font-weight:700}
+td:last-child{white-space:nowrap}
+.verdict{border-left:4px solid var(--org);padding:8px 14px;background:var(--card);border-radius:0 10px 10px 0;max-width:90ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cc h3{font:800 24px/1.1 Alegreya,Georgia,serif;margin:0 0 4px}
+.cc .r{color:var(--mut);margin:0 0 8px}
+.cc p{margin:0 0 8px}.cc ul{margin:6px 0 10px;padding-left:18px}.cc li{margin:4px 0}
+.cc .st{border-left:3px solid var(--org);padding-left:10px;color:var(--mut)}
+.cc .go{display:inline-block;margin-top:4px;font-weight:700;color:#b85d10}
+.note{font-size:14px;color:var(--mut)}
+</style></head><body><style>
+.ws{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.ws-side{background:#08201f;color:#cfe2dc;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;font-family:'Alegreya Sans',system-ui,sans-serif}
+.ws-brand{display:block;font:800 26px/1.1 Alegreya,Georgia,serif;color:#f2efe2;text-decoration:none;padding:4px 10px 14px}
+.ws-h{font-size:13px;color:#86a59c;padding:12px 10px 6px;text-transform:uppercase;letter-spacing:.06em}
+.ws-c{display:block;text-decoration:none;color:#dce9e4;padding:9px 10px;border-radius:8px;margin-bottom:3px;border-left:4px solid transparent}
+.ws-c b{display:block;font-size:16px}.ws-c span{font-size:13px;color:#8fb0a6}
+.ws-c:hover{background:#123a3f}.ws-c.on{background:#123a3f;border-left-color:#e07a1f}
+.ws-sub{margin:0 0 8px 14px;padding-left:8px;border-left:1px solid #2a4c4a}
+.ws-sub a{display:block;color:#cfe2dc;text-decoration:none;padding:5px 8px;border-radius:6px;font-size:15px}
+.ws-sub a:hover{background:#123a3f}.ws-sub a.on{color:#1a0f05;background:#e07a1f;font-weight:700}
+.ws-tabs{background:#0b2a2e;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:500 15px 'Alegreya Sans',system-ui,sans-serif;position:sticky;top:0;z-index:5}
+.ws-tabs a{color:#cfe2dc;text-decoration:none;padding:8px 12px;border-radius:6px}
+.ws-tabs a.on{color:#1a0f05;background:#e07a1f;font-weight:700}
+.ws-tabs .ws-t{color:#f2efe2;font-weight:700;padding:8px 12px 8px 0;margin-right:4px}
+.ws-tabs .ws-sep{flex:1}
+.ws-tabs .ws-cm{font-size:14px;color:#8fb0a6;padding:8px 4px}
+.ws-tabs a.ws-p{font-size:14px;padding:6px 10px;border:1px solid #2f5a56}
+.ws-tabs a.ws-p.on{border-color:#e07a1f}
+.ws-pane{min-width:0}
+@media(max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}.ws-side{position:static;height:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px}
+.ws-brand{font-size:20px;padding:4px 8px}.ws-h{display:none}.ws-c{flex:none;margin:0;padding:6px 10px}.ws-c span{display:none}.ws-sub{display:none}}
+</style><div class="ws"><nav class="ws-side" aria-label="Campaigns and battle sims"><a class="ws-brand" href="../index.html">Wargames</a><div class="ws-h">Campaigns</div><a class="ws-c" href="../anahuac/index.html"><b>Anáhuac</b><span>Active · Campaign Day 39</span></a><a class="ws-c" href="../yiti/index.html"><b>Yi Ti</b><span>Active · Day ~40</span></a><div class="ws-h">Battle sims</div><a class="ws-c" href="../khyzai/index.html"><b>Khyzai Fords</b><span>Finished · 5 commanders</span></a><a class="ws-c" href="../demon-road/index.html"><b>Demon Road</b><span>Finished · 3 commanders</span></a><a class="ws-c on" href="../yunkai/index.html"><b>Yunkai</b><span>Finished · 2 commanders</span></a><div class="ws-sub"><a class="" href="../yunkai/dylan/index.html">Dylan</a><a class="" href="../yunkai/nick/index.html">Nick</a></div><a class="ws-c" href="../naval/index.html"><b>Volantene fleet</b><span>Finished · 2 commanders</span></a><a class="ws-c" href="../faceless-night/index.html"><b>Faceless Night</b><span>Finished · 3 battles</span></a><a class="ws-c" href="../legion/index.html"><b>Legion of the Dragon</b><span>Finished · 5 operations</span></a></nav><div class="ws-pane"><nav class="ws-tabs" aria-label="Scenario"><span class="ws-t">Yunkai</span><a class="on" href="index.html">Overview</a><span class="ws-sep"></span><span class="ws-cm">Commander:</span><a class="ws-p" href="dylan/index.html">Dylan</a><a class="ws-p" href="nick/index.html">Nick</a></nav>
+<header><div><h1>The Betrayal at Yunkai</h1><p>Alternate 299 AC, on the march to Yunkai. Daario&#x27;s defection was a trap set by the Wise Masters.</p><p><b>Sides.</b> Daemon&#x27;s army (6,000 Immortals, the Sixty, Windblown, Wolf Pack, Caraxes) against the Stormcrows, Second Sons, Long Lances and the Yunkish slave army, about 8,000.</p></div></header>
+<main><h2>How each commander fared</h2>
+<div class="tw"><table><thead><tr><th scope="col">Commander</th><th scope='col'>Outcome</th><th scope='col'>Own losses</th><th scope='col'>Enemy</th><th scope='col'>Strategic note</th><th scope='col'>Rating</th></tr></thead><tbody><tr><th scope="row"><a href="dylan/index.html">Dylan</a></th><td>Camp held, city taken, Yunkish army broken without a fight</td><td>~390</td><td>~1,560 dead; Yunkish army routed</td><td>Harbor burned; Daario captured alive</td><td>4.5 / 5</td></tr><tr><th scope="row"><a href="nick/index.html">Nick</a></th><td>Camp held, city taken, ships escaped</td><td>Wolf Pack ~40, Praetorians 8 in the Daario fight; full total not given</td><td>Stormcrows destroyed; Daario killed</td><td>Harbor never closed: word reached Meereen and New Ghis</td><td>3.3 / 5</td></tr></tbody></table></div>
+<h2>Verdict</h2><p class="verdict">Both held the camp, killed or took Daario and took the city. Dylan won the campaign too: he sealed the harbor and broke the Yunkish army with terror. Nick won the battle and let the news escape by sea.</p>
+<h2>How each one played it</h2><div class="grid"><article class="cc"><h3>Dylan</h3><p class="r">Camp held, city taken, Yunkish army broken without a fight</p><p>Dylan was awake and moving in seconds: helmet, shield, sword, Caraxes airborne. Dragonfire closed the rear gate, a skinchanged horse broke the Stormcrow charge, and the raven found Daario&#x27;s reserve. Barristan relieved the Wolf Pack while Dylan rode Daario down. At dawn, prisoners impaled facing the city broke the Yunkish army without contact; Caraxes burned the harbor before a ship could carry the news.</p><p><b>Key decisions</b></p><ul><li>&quot;First Helmet... Second shield... Third I launch a pulse along the bond: Fly.&quot;</li><li>&quot;The men at the gates: BURN THEM.&quot;</li><li>Crushed the lead Stormcrow horse&#x27;s mind so it fell across the charge, then countercharged.</li><li>&quot;Selmy you have the Immortals; brace the wolf pack and find Arya. Praetorians and Sixty armor up and on me.&quot;</li><li>&quot;Caraxes, any ship that attempts to leave the harbor burns.&quot;</li></ul><p class="st">Calculating and ruthless: terror as an instrument, obsessive reconnaissance, and the harbor sealed.</p><p class="note">The log records mass executions and impalements in the city; the battle record states the numbers and leaves out the detail.</p><a class="go" href="dylan/index.html">Map, battles and GM board</a></article><article class="cc"><h3>Nick</h3><p class="r">Camp held, city taken, ships escaped</p><p>Nick killed the intruders in his tent himself, roared the camp awake and used Caraxes as a weapon at the gate and over the Wolf Pack. He learned the enemy plan from a prisoner, took the walls with dragonfire, and left Barristan to finish the city while he rode back to the supply train, chased Daario alone into broken ground and killed him. He spared everyone under sixteen and accepted surrenders. Nobody watched the harbor.</p><p><b>Key decisions</b></p><ul><li>Fought the tent intruders personally, then bellowed the camp into order.</li><li>Caraxes on the gate, then on the Long Lances over the Wolf Pack.</li><li>Interrogated a prisoner for the enemy plan.</li><li>Chased Daario alone into the rocks and killed him in single combat.</li><li>Negotiated pyramid surrenders and spared all under sixteen.</li></ul><p class="st">A warrior-king: brave, merciful, bold in the moment; used the dragon as a weapon, not as eyes.</p><a class="go" href="nick/index.html">Map, battles and GM board</a></article></div>
+<p class="note" style="margin-top:20px">Built from the game logs only. Ratings are the adjudicator&#x27;s. Where a log is vague about positions, maps draw them as approximate and say so.</p>
+</main></div></div></body></html>

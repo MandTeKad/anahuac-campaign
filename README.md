@@ -1,3 +1,3 @@
 # Wargames
 
-Campaign maps and battle records for running wargames. Player-facing views only; GM boards are encrypted.
+Campaign maps, battle sims and battle records for our wargames. Campaigns in play keep their GM boards encrypted; finished sims have them open.

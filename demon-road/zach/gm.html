@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demon Road: Zach: GM board</title>
+<meta name="claude:search" content="The game master&#x27;s board for a fantasy wargame: both sides&#x27; true positions with NATO-style symbols, hidden enemy forces in red, and the enemy&#x27;s plan. A toggle shows only what the commander knew.">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1ea,#0e1716);--ink:light-dark(#14201e,#e6ece4);--mut:light-dark(#4c5a57,#9fb0ab);--card:light-dark(#ffffff,#16211f);--line:light-dark(#cfd8d1,#26332f);--org:#e07a1f;--red:#b3122e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#123a3f;color:#eef4ee;padding:22px 16px 18px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(30px,4.6vw,48px)/1.05 Alegreya,Georgia,serif;margin:0 0 8px}
+header p{margin:0;color:#bcd3cc;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #6fa59a;background:#1b4d52;color:#eef4ee;cursor:pointer}
+button[aria-pressed=true]{background:var(--org);border-color:var(--org);color:#1a0f05;font-weight:700}
+button:focus-visible,.pl:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.tag{font-size:14px;color:#bcd3cc}
+main{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+@media(max-width:1200px){main{grid-template-columns:minmax(0,1fr)}}
+.mapwrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+svg#map{display:block;width:100%;min-width:640px;height:auto}
+aside{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h2{font:700 20px/1.2 Alegreya,Georgia,serif;margin:0 0 8px}
+.card h3{font:700 22px/1.15 Alegreya,Georgia,serif;margin:0 0 6px}
+.card p{margin:0 0 8px}
+.hid{border-left:4px solid var(--red);padding:6px 10px;background:light-dark(#fbe9ec,#2a1418);border-radius:0 8px 8px 0;margin-top:6px}
+.hid b{color:var(--red)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0}
+dt{font-weight:700;color:var(--mut)}dd{margin:0}
+ul{margin:0;padding-left:18px}li{margin:4px 0}
+.gmc h2,.gmc dt{color:var(--red)}
+.apx{font-size:14px;color:var(--mut);border-left:3px dashed var(--mut);padding-left:10px;margin-top:10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:10px}
+.key i{display:inline-block;width:13px;height:11px;margin-right:6px;vertical-align:-1px}
+.tt{font:italic 600 16px "Alegreya Sans",sans-serif;fill:#2b2418;text-anchor:middle;opacity:.8}
+.tt.light{fill:#d6e0d6}
+.ul{font:700 14px "Alegreya Sans",sans-serif;fill:#14201e;paint-order:stroke;stroke:#f4f1e4;stroke-width:4px;stroke-linejoin:round;text-anchor:middle}
+.ul.gm{fill:#7d0b1f}
+.lbl{font:700 14px "Alegreya Sans",sans-serif;fill:#14201e;paint-order:stroke;stroke:#f2f0e2;stroke-width:4px;stroke-linejoin:round}
+.gm .lbl{fill:#7d0b1f}
+.ln{fill:none;stroke-linecap:round}
+.road{stroke:#4a3420;stroke-width:3}
+.route{stroke:#1f5fbf;stroke-width:4;stroke-dasharray:12 7}
+.enemyroute{stroke:var(--red);stroke-width:4;stroke-dasharray:12 7}
+.rl{font:italic 700 14px "Alegreya Sans",sans-serif;fill:#3a2a18;paint-order:stroke;stroke:#f2f0e2;stroke-width:4px;text-anchor:middle}
+.rl.enemyroute{fill:#7d0b1f}.rl.route{fill:#123a7a}
+.pl{cursor:pointer}
+.pl.sel circle{stroke:#e07a1f;stroke-width:4}
+body.pv .gm{display:none}
+</style></head><body><style>
+.ws{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.ws-side{background:#08201f;color:#cfe2dc;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;font-family:'Alegreya Sans',system-ui,sans-serif}
+.ws-brand{display:block;font:800 26px/1.1 Alegreya,Georgia,serif;color:#f2efe2;text-decoration:none;padding:4px 10px 14px}
+.ws-h{font-size:13px;color:#86a59c;padding:12px 10px 6px;text-transform:uppercase;letter-spacing:.06em}
+.ws-c{display:block;text-decoration:none;color:#dce9e4;padding:9px 10px;border-radius:8px;margin-bottom:3px;border-left:4px solid transparent}
+.ws-c b{display:block;font-size:16px}.ws-c span{font-size:13px;color:#8fb0a6}
+.ws-c:hover{background:#123a3f}.ws-c.on{background:#123a3f;border-left-color:#e07a1f}
+.ws-sub{margin:0 0 8px 14px;padding-left:8px;border-left:1px solid #2a4c4a}
+.ws-sub a{display:block;color:#cfe2dc;text-decoration:none;padding:5px 8px;border-radius:6px;font-size:15px}
+.ws-sub a:hover{background:#123a3f}.ws-sub a.on{color:#1a0f05;background:#e07a1f;font-weight:700}
+.ws-tabs{background:#0b2a2e;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:500 15px 'Alegreya Sans',system-ui,sans-serif;position:sticky;top:0;z-index:5}
+.ws-tabs a{color:#cfe2dc;text-decoration:none;padding:8px 12px;border-radius:6px}
+.ws-tabs a.on{color:#1a0f05;background:#e07a1f;font-weight:700}
+.ws-tabs .ws-t{color:#f2efe2;font-weight:700;padding:8px 12px 8px 0;margin-right:4px}
+.ws-tabs .ws-sep{flex:1}
+.ws-tabs .ws-cm{font-size:14px;color:#8fb0a6;padding:8px 4px}
+.ws-tabs a.ws-p{font-size:14px;padding:6px 10px;border:1px solid #2f5a56}
+.ws-tabs a.ws-p.on{border-color:#e07a1f}
+.ws-pane{min-width:0}
+@media(max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}.ws-side{position:static;height:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px}
+.ws-brand{font-size:20px;padding:4px 8px}.ws-h{display:none}.ws-c{flex:none;margin:0;padding:6px 10px}.ws-c span{display:none}.ws-sub{display:none}}
+</style><div class="ws"><nav class="ws-side" aria-label="Campaigns and battle sims"><a class="ws-brand" href="../../index.html">Wargames</a><div class="ws-h">Campaigns</div><a class="ws-c" href="../../anahuac/index.html"><b>Anáhuac</b><span>Active · Campaign Day 39</span></a><a class="ws-c" href="../../yiti/index.html"><b>Yi Ti</b><span>Active · Day ~40</span></a><div class="ws-h">Battle sims</div><a class="ws-c" href="../../khyzai/index.html"><b>Khyzai Fords</b><span>Finished · 5 commanders</span></a><a class="ws-c on" href="../../demon-road/index.html"><b>Demon Road</b><span>Finished · 3 commanders</span></a><div class="ws-sub"><a class="" href="../../demon-road/dylan/index.html">Dylan</a><a class="" href="../../demon-road/nick/index.html">Nick</a><a class="on" href="../../demon-road/zach/index.html">Zach</a></div><a class="ws-c" href="../../yunkai/index.html"><b>Yunkai</b><span>Finished · 2 commanders</span></a><a class="ws-c" href="../../naval/index.html"><b>Volantene fleet</b><span>Finished · 2 commanders</span></a><a class="ws-c" href="../../faceless-night/index.html"><b>Faceless Night</b><span>Finished · 3 battles</span></a><a class="ws-c" href="../../legion/index.html"><b>Legion of the Dragon</b><span>Finished · 5 operations</span></a></nav><div class="ws-pane"><nav class="ws-tabs" aria-label="Views of this run"><span class="ws-t">Demon Road › Zach</span><a href="../index.html">Overview</a><a class="" href="index.html">Map</a><a class="" href="battles.html">Battles</a><a class="on" href="gm.html">GM board</a><span class="ws-sep"></span><span class="ws-cm">Commander:</span><a class="ws-p" href="../dylan/gm.html">Dylan</a><a class="ws-p" href="../nick/gm.html">Nick</a><a class="ws-p on" href="../zach/gm.html">Zach</a></nav>
+<header><div>
+<h1>Demon Road: the true board, Zach</h1>
+<p>Finished game, opened. Red is what Zach could not see. Use the toggle for his view.</p>
+<div class="bar" id="bar"><span class="tag">Demon Road · GM board · Zach</span></div>
+</div></header>
+<main>
+<div>
+<div class="mapwrap">
+<svg id="map" viewBox="0 0 1000 600" role="img" aria-label="The Retreat from the Demon Road GM board">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 0,10Z" fill="context-stroke"/></marker></defs>
+<g id="ter"></g><g id="lines"></g><g id="units"></g><g id="places"></g><g id="lbls"></g>
+</svg>
+</div>
+<div class="key" id="key"></div>
+<p class="apx" id="apx"></p>
+</div>
+<aside id="side"></aside>
+</main>
+<script>
+// NATO-style (APP-6 / MIL-STD-2525 inspired) unit symbols for the wargame battle maps.
+// A unit is {f, k, x, y, w, h, t}. f = side: f friendly, a allied friendly, h hostile, n neutral, u unknown.
+// k = kind: inf, cav, shot (missile troops), mshot (mounted missile), hq, air, ship, eng, civ, spec, art.
+// x,y,w,h = the formation's frontage box; the symbol sits at its centre, label below.
+const NATO = (() => {
+  const FILL = {f:'#80e0ff', a:'#9fe6c8', h:'#ff8080', n:'#aaffaa', u:'#ffff80'};
+  const INK = '#101418';
+  const SW = 2.2;
+  function frame(side, cx, cy, k) {
+    const fill = FILL[side] || FILL.u, dash = side === 'u' ? ' stroke-dasharray="4 3"' : '';
+    if (k === 'air') {
+      if (side === 'h') return {svg:`<path d="M${cx-17},${cy+12} L${cx-17},${cy} L${cx},${cy-16} L${cx+17},${cy} L${cx+17},${cy+12}" fill="${fill}" stroke="${INK}" stroke-width="${SW}"/>`, b:[cx-11,cy-6,22,14]};
+      return {svg:`<path d="M${cx-18},${cy+12} L${cx-18},${cy} A18,16 0 0 1 ${cx+18},${cy} L${cx+18},${cy+12}" fill="${fill}" stroke="${INK}" stroke-width="${SW}"${dash}/>`, b:[cx-12,cy-6,24,14]};
+    }
+    if (k === 'ship') {
+      if (side === 'h') return {svg:`<path d="M${cx},${cy-16} L${cx+16},${cy} L${cx},${cy+16} L${cx-16},${cy}Z" fill="${fill}" stroke="${INK}" stroke-width="${SW}"/>`, b:[cx-8,cy-8,16,16]};
+      return {svg:`<circle cx="${cx}" cy="${cy}" r="15" fill="${fill}" stroke="${INK}" stroke-width="${SW}"${dash}/>`, b:[cx-9,cy-9,18,18]};
+    }
+    if (side === 'h') return {svg:`<path d="M${cx},${cy-19} L${cx+19},${cy} L${cx},${cy+19} L${cx-19},${cy}Z" fill="${fill}" stroke="${INK}" stroke-width="${SW}"/>`, b:[cx-9.5,cy-9.5,19,19]};
+    if (side === 'u') return {svg:`<rect x="${cx-17}" y="${cy-13}" width="34" height="26" rx="10" fill="${fill}" stroke="${INK}" stroke-width="${SW}"${dash}/>`, b:[cx-12,cy-9,24,18]};
+    return {svg:`<rect x="${cx-18}" y="${cy-12}" width="36" height="24" fill="${fill}" stroke="${INK}" stroke-width="${SW}"/>`, b:[cx-18,cy-12,36,24]};
+  }
+  function icon(k, b) {
+    const [x, y, w, h] = b, cx = x + w/2, cy = y + h/2, L = (a,c,d,e)=>`<path d="M${a},${c} L${d},${e}" stroke="${INK}" stroke-width="${SW}" fill="none"/>`;
+    switch (k) {
+      case 'inf': return L(x,y,x+w,y+h) + L(x,y+h,x+w,y);
+      case 'cav': return L(x,y+h,x+w,y);
+      case 'shot': return `<circle cx="${cx}" cy="${cy}" r="${Math.min(w,h)*0.22}" fill="${INK}"/>`;
+      case 'mshot': return L(x,y+h,x+w,y) + `<circle cx="${cx}" cy="${cy}" r="${Math.min(w,h)*0.2}" fill="${INK}"/>`;
+      case 'art': return `<circle cx="${cx}" cy="${cy}" r="${Math.min(w,h)*0.3}" fill="${INK}"/>`;
+      case 'eng': return `<path d="M${cx-w*0.32},${cy+h*0.22} L${cx-w*0.32},${cy-h*0.2} L${cx+w*0.32},${cy-h*0.2} L${cx+w*0.32},${cy+h*0.22} M${cx},${cy-h*0.2} L${cx},${cy+h*0.22}" stroke="${INK}" stroke-width="${SW}" fill="none"/>`;
+      case 'civ': return `<text x="${cx}" y="${cy+4}" text-anchor="middle" style="font:700 11px sans-serif;fill:${INK}">CIV</text>`;
+      case 'spec': return `<text x="${cx}" y="${cy+4.5}" text-anchor="middle" style="font:700 12px sans-serif;fill:${INK}">SOF</text>`;
+      case 'air': return `<path d="M${cx-w*0.45},${cy} Q${cx-w*0.2},${cy-h*0.55} ${cx},${cy} Q${cx+w*0.2},${cy-h*0.55} ${cx+w*0.45},${cy}" stroke="${INK}" stroke-width="${SW}" fill="none"/>`;
+      case 'ship': return `<path d="M${cx-w*0.45},${cy-h*0.05} L${cx+w*0.45},${cy-h*0.05} L${cx+w*0.28},${cy+h*0.35} L${cx-w*0.28},${cy+h*0.35}Z" fill="${INK}"/>`;
+      default: return '';
+    }
+  }
+  function unit(u, esc) {
+    const cx = u.x + u.w/2, cy = u.y + u.h/2, side = u.f || 'u', k = u.k || 'inf';
+    const fr = frame(side, cx, cy, k);
+    let s = `<g class="u${u.gm ? ' gm' : ''}">`;
+    if (u.w > 46 || u.h > 34) s += `<rect x="${u.x}" y="${u.y}" width="${u.w}" height="${u.h}" rx="4" fill="${FILL[side] || FILL.u}" fill-opacity=".28" stroke="${FILL[side] || FILL.u}" stroke-opacity=".9" stroke-width="2"${side === 'u' || u.ap ? ' stroke-dasharray="6 4"' : ''}/>`;
+    s += fr.svg;
+    if (k === 'hq') s += `<path d="M${fr.b[0]},${fr.b[1]} L${fr.b[0]},${fr.b[1]+fr.b[3]+16}" stroke="${INK}" stroke-width="${SW+0.6}"/>`;
+    else s += icon(k, fr.b);
+    s += `</g>`;
+    return s;
+  }
+  function label(u, esc) {
+    const cx = u.x + u.w/2, by = Math.max(u.y + u.h, u.y + u.h/2 + 20);
+    return `<text class="ul${u.gm ? ' gm' : ''}" x="${cx}" y="${by + 16}">${esc(u.t || '')}${u.ap ? ' (approx.)' : ''}</text>`;
+  }
+  const ARROW = {f:'#1f5fbf', a:'#1f8a6a', h:'#c0152f', n:'#3a7a3a', fire:'#ff8a1f'};
+  function arrow(a) {
+    const c = ARROW[a.s] || '#333';
+    return `<path class="${a.gm ? 'gm' : ''}" d="${a.d}" fill="none" stroke="${c}" stroke-width="${a.s === 'fire' ? 7 : 5}" stroke-linecap="round" ${a.s === 'fire' ? 'stroke-dasharray="2 8"' : a.ap ? 'stroke-dasharray="10 6"' : ''} marker-end="url(#ah)" opacity=".9"/>`;
+  }
+  const KEYS = {f:'Friendly', a:'Allied', h:'Hostile', n:'Neutral', u:'Unknown / reported'};
+  const KINDS = {inf:'Infantry ✕', cav:'Cavalry ╱', shot:'Missile troops ●', mshot:'Horse archers', hq:'Commander / HQ', air:'Dragon / wyvern', ship:'Ship', eng:'Engineers', civ:'Civilians, captives', spec:'Special / scouts', art:'Engines'};
+  function legend(units, esc) {
+    const sides = [...new Set(units.map(u => u.f || 'u'))], kinds = [...new Set(units.map(u => u.k || 'inf'))];
+    return sides.map(s => `<span><i style="background:${FILL[s]};border:1.5px solid #101418${s==='h'?';transform:rotate(45deg) scale(.8)':''}"></i>${KEYS[s]}</span>`).join('')
+      + kinds.map(k => `<span>${esc(KINDS[k] || k)}</span>`).join('');
+  }
+  return {unit, label, arrow, legend, FILL};
+})();
+
+{
+const GM=true, D={"who": "Zach", "terrain": "<rect width=\"1000\" height=\"600\" fill=\"#b9a67c\"/>\n<g fill=\"#a48f64\" opacity=\".75\"><ellipse cx=\"720\" cy=\"170\" rx=\"70\" ry=\"40\"/><ellipse cx=\"560\" cy=\"120\" rx=\"90\" ry=\"45\"/><ellipse cx=\"360\" cy=\"460\" rx=\"110\" ry=\"50\"/><ellipse cx=\"850\" cy=\"470\" rx=\"90\" ry=\"45\"/><ellipse cx=\"300\" cy=\"150\" rx=\"90\" ry=\"40\"/><ellipse cx=\"620\" cy=\"470\" rx=\"70\" ry=\"35\"/><\/g>\n<g fill=\"#8b7650\"><path d=\"M455,180 L495,250 L470,270 L430,210Z\"/><path d=\"M455,420 L495,350 L470,330 L430,390Z\"/><\/g>\n<path d=\"M0,300 C120,300 200,296 260,300 S420,304 480,300 S640,296 760,300 S900,304 1000,300\" fill=\"none\" stroke=\"#e8dcb5\" stroke-width=\"12\"/>\n<path d=\"M0,300 C120,300 200,296 260,300 S420,304 480,300 S640,296 760,300 S900,304 1000,300\" fill=\"none\" stroke=\"#8a7350\" stroke-width=\"2\" stroke-dasharray=\"10 8\"/>\n<path d=\"M700,330 C720,360 750,380 790,390\" stroke=\"#8e7a52\" stroke-width=\"18\" fill=\"none\" stroke-linecap=\"round\"/>\n<rect x=\"170\" y=\"268\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#5b4a33\" stroke-width=\"5\" stroke-dasharray=\"14 6\"/>\n<path d=\"M730,320 L790,280\" stroke=\"#6b5a3e\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n<text class=\"tt\" x=\"80\" y=\"285\">← Mantarys, 60 miles<\/text><text class=\"tt\" x=\"202\" y=\"355\">Waystation<\/text><text class=\"tt\" x=\"462\" y=\"160\">Demon's Throat<\/text>\n<text class=\"tt\" x=\"930\" y=\"560\">Ambush site, east →<\/text><text class=\"tt\" x=\"500\" y=\"580\">Hill country, Demon Road. Scale about 70 px to the mile.<\/text>", "places": [{"name": "Ridge 7", "x": 760, "y": 300, "lx": 14, "ly": -14, "note": "Command group's position: a low north-south ridge one mile west of the ambush. Defensible for hours, not days. Arya sheltered on the western slope."}, {"name": "Hazrak's Hill", "x": 720, "y": 170, "lx": 14, "ly": 6, "note": "1.5 miles NNW. About 600 Immortals and 300 Legionnaire remnants in a hedgehog on rocky ground. About 300 Volantene horse circling."}, {"name": "Voqar's Stand", "x": 780, "y": 380, "lx": 14, "ly": 12, "note": "1 mile south, a dry wash with high banks. About 500 bloodied Immortals and 180 dismounted Praetorians. Long Lances gathering to the south."}, {"name": "Mollono's column", "x": 620, "y": 300, "lx": 0, "ly": 26, "a": "middle", "note": "2 miles west on the road: 400 fresh Immortals, 400 Legionnaires and the baggage (water, food, medicine). Waiting for orders."}, {"name": "Demon's Throat", "x": 470, "y": 300, "lx": 0, "ly": -18, "a": "middle", "note": "4 miles west: a narrow pass between two steep hills. Twenty men could hold it against a hundred, unless you are caught in it.", "hid": "A plague caravan lies dead in the pass: greyscale. Nobody on either side knows yet."}, {"name": "The Waystation", "x": 202, "y": 300, "lx": 0, "ly": -40, "a": "middle", "note": "8 miles west: a ruined Freehold caravanserai. Probably working wells, crumbling walls, room to consolidate."}, {"name": "Enemy main body", "x": 930, "y": 200, "lx": -14, "ly": -14, "a": "end", "note": "Reforming 1.5-2.5 miles east: Windblown closest, then the Company of the Cat, then Tiger Cloaks. Vanguard here in about two hours, everything in three to four.", "hid": "The Tattered Prince will use parleys to take hostages and a false flag to set up a coordinated assault. His scouts report any \"relief\" as a screen of thirty riders."}], "lines": [], "units": [{"f": "f", "k": "hq", "x": 745, "y": 320, "w": 30, "h": 30, "t": "Daemon, Sixty, Arya"}, {"f": "f", "k": "inf", "x": 660, "y": 130, "w": 40, "h": 40, "t": "Hazrak"}, {"f": "f", "k": "inf", "x": 740, "y": 420, "w": 40, "h": 40, "t": "Voqar, Cassian"}, {"f": "f", "k": "inf", "x": 600, "y": 330, "w": 40, "h": 40, "t": "Mollono, baggage"}, {"f": "f", "k": "air", "x": 690, "y": 230, "w": 30, "h": 26, "t": "Caraxes, wounded"}, {"f": "h", "k": "inf", "x": 840, "y": 320, "w": 40, "h": 40, "t": "Windblown ~2,000"}, {"f": "h", "k": "inf", "x": 900, "y": 240, "w": 40, "h": 40, "t": "Cat ~3,000"}, {"f": "h", "k": "inf", "x": 940, "y": 360, "w": 40, "h": 40, "t": "Tiger Cloaks ~4,000"}, {"f": "h", "k": "cav", "x": 840, "y": 120, "w": 40, "h": 34, "t": "Volantene horse"}, {"f": "h", "k": "cav", "x": 840, "y": 460, "w": 40, "h": 34, "t": "Long Lances"}], "status": [["Command group", "47 of the Sixty, 9 Dragonguard, 38 Goldenhearts, 71 Praetorians"], ["Northern group", "~600 Immortals, ~300 Legionnaires (Hazrak)"], ["Southern group", "~500 Immortals, ~180 Praetorians (Voqar, Cassian)"], ["Western group", "~400 Immortals, ~400 Legionnaires, baggage (Mollono)"], ["Total", "~3,550, plus ~200 wounded"], ["Caraxes", "Wing holed: one serious engagement"], ["Arya", "Arrow in the thigh; two or three days to a maester"]], "intel": ["The Windblown turned: the Tattered Prince leads about 2,000 who know your tactics.", "Company of the Cat, about 3,000 under Bloodbeard; Tiger Cloaks about 4,000.", "Volantene heavy horse about 1,500 screening; Long Lances about 800 cutting the retreat routes.", "Enemy total about 11,300. Mantarys, friendly, is sixty miles west."], "plan": ["The Tattered Prince commands by agreement with Volantis. Volantis promised him Pentos now; that is the whole reason for the betrayal.", "Method: use the cavalry to fix the scattered groups, stop them joining up, destroy them one at a time. Do not rush; do not let them rest.", "He wants Daemon dead (Volantis pays for the head), Caraxes dead or taken, and no survivors, before Mantarys can send help.", "He knows Daemon's doctrine and composition, that Caraxes is hurt and that Arya is hit."], "state": [], "approx": "Distances come from the briefing; exact positions, and the routes between them, are approximate.", "statusTitle": "What survived the first hour", "intelTitle": "Enemy, by raven"}, NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+$('ter').innerHTML=D.terrain;
+$('lines').innerHTML=D.lines.map(l=>`<g class="${l.gm?'gm':''}"><path d="${l.d}" class="ln ${l.cls}"${l.cls!=='road'?' marker-end="url(#ah)"':''}/>${l.label?`<text x="${l.lx}" y="${l.ly}" class="rl ${l.cls}">${esc(l.label)}</text>`:''}</g>`).join('');
+$('units').innerHTML=D.units.map(u=>NATO.unit(u,esc)).join('');
+$('lbls').innerHTML=D.units.map(u=>NATO.label(u,esc)).join('');
+const side=$('side');
+const info=document.createElement('section');info.className='card';info.id='info';
+info.innerHTML='<h3>'+(GM?'The true board':'What '+esc(D.who)+' knows')+'</h3><p>'+(GM?'Tap a numbered pin for what '+esc(D.who)+' knew there and, in red, what he did not.':'Tap a numbered pin for the report on that place.')+'</p>';
+side.appendChild(info);
+let sel=null;
+function show(p,g){if(sel)sel.classList.remove('sel');sel=g;g.classList.add('sel');
+  let h='<h3>'+esc(p.name)+'</h3>';if(p.note)h+='<p>'+esc(p.note)+'</p>';
+  if(GM&&p.hid)h+='<div class="hid gm"><b>Hidden.</b> '+esc(p.hid)+'</div>';info.innerHTML=h}
+D.places.forEach((p,i)=>{
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','pl'+(p.gmo?' gm':''));g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',p.name);
+  g.innerHTML=`<circle cx="${p.x}" cy="${p.y}" r="11" fill="${p.gmo?'#7d0b1f':'#f2f0e2'}" stroke="#14201e" stroke-width="2"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle" style="font:700 12px sans-serif;fill:${p.gmo?'#fff':'#14201e'}">${i+1}</text><text class="lbl" x="${p.x+(p.lx??15)}" y="${p.y+(p.ly??5)}" text-anchor="${p.a||'start'}">${esc(p.name)}</text>`;
+  g.addEventListener('click',()=>show(p,g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(p,g)}});
+  $('places').appendChild(g)});
+const rows=a=>a.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('');
+const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');
+let s='<section class="card"><h2>'+esc(D.statusTitle||'The force')+'</h2><dl>'+rows(D.status)+'</dl></section>';
+if(D.intel&&D.intel.length)s+='<section class="card"><h2>'+esc(D.intelTitle||'What the scouts report')+'</h2><ul>'+li(D.intel)+'</ul></section>';
+if(GM){
+  if(D.plan&&D.plan.length)s+='<section class="card gm gmc"><h2>'+esc(D.planTitle||'The enemy plan')+'</h2><ul>'+li(D.plan)+'</ul></section>';
+  if(D.clocks&&D.clocks.length)s+='<section class="card gm gmc"><h2>Hidden clocks</h2><dl>'+rows(D.clocks)+'</dl></section>';
+  if(D.state&&D.state.length)s+='<section class="card gm"><h2>'+esc(D.stateTitle||'Hidden state')+'</h2><ul>'+li(D.state)+'</ul></section>';
+}
+side.insertAdjacentHTML('beforeend',s);
+$('key').innerHTML=NATO.legend(D.units,esc)+(GM?'<span style="color:#b3122e">Red labels and pins: hidden from '+esc(D.who)+'</span>':'');
+$('apx').textContent=D.approx||'';if(!D.approx)$('apx').remove();
+if(GM){
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.textContent='Show '+D.who+"'s view";
+  b.addEventListener('click',()=>{const on=document.body.classList.toggle('pv');b.setAttribute('aria-pressed',on);b.textContent=on?'Show the true board':'Show '+D.who+"'s view"});
+  $('bar').prepend(b);
+}
+}
+</script>
+</div></div></body></html>

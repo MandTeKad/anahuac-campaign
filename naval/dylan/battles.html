@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volantene fleet: Dylan battles</title>
+<meta name="claude:search" content="After-action battle maps from a fantasy wargame with NATO-style unit symbols. Pick a battle, then step through its phases to see positions and movements.">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1ea,#0e1716);--ink:light-dark(#14201e,#e6ece4);--mut:light-dark(#4c5a57,#9fb0ab);--card:light-dark(#fff,#16211f);--line:light-dark(#cfd8d1,#26332f);--org:#e07a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:#123a3f;color:#eef4ee;padding:22px 16px 16px}
+header>div,main{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(30px,4.6vw,48px)/1.05 Alegreya,Georgia,serif;margin:0 0 8px}
+header p{margin:0;color:#bcd3cc;max-width:70ch}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid #6fa59a;background:#1b4d52;color:#eef4ee;cursor:pointer}
+button[aria-pressed=true]{background:var(--org);border-color:var(--org);color:#1a0f05;font-weight:700}
+button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+main{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media(max-width:1200px){main{grid-template-columns:minmax(0,1fr)}}
+.wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+svg{display:block;width:100%;min-width:640px;height:auto}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.steps button{background:var(--card);color:var(--ink);border-color:var(--line)}
+.steps button[aria-pressed=true]{background:#1f5fbf;border-color:#1f5fbf;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.card h2{font:800 26px/1.1 Alegreya,Georgia,serif;margin:0 0 4px}
+.card h3{font:700 20px/1.2 Alegreya,Georgia,serif;margin:0 0 6px}
+.when{color:var(--mut);margin:0 0 8px}
+.card p{margin:0 0 8px}
+.res{border-left:4px solid var(--org);padding:6px 10px}
+.apx{font-size:14px;color:var(--mut);border-left:3px dashed var(--mut);padding-left:10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:10px}
+.key i{display:inline-block;width:13px;height:11px;margin-right:6px;vertical-align:-1px}
+.tt{font:italic 600 16px "Alegreya Sans",sans-serif;fill:#2b2418;text-anchor:middle;opacity:.8}
+.tt.light{fill:#d6e0d6}
+.ul{font:700 14px "Alegreya Sans",sans-serif;fill:#14201e;paint-order:stroke;stroke:#f4f1e4;stroke-width:4px;stroke-linejoin:round;text-anchor:middle}
+</style></head><body><style>
+.ws{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.ws-side{background:#08201f;color:#cfe2dc;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;font-family:'Alegreya Sans',system-ui,sans-serif}
+.ws-brand{display:block;font:800 26px/1.1 Alegreya,Georgia,serif;color:#f2efe2;text-decoration:none;padding:4px 10px 14px}
+.ws-h{font-size:13px;color:#86a59c;padding:12px 10px 6px;text-transform:uppercase;letter-spacing:.06em}
+.ws-c{display:block;text-decoration:none;color:#dce9e4;padding:9px 10px;border-radius:8px;margin-bottom:3px;border-left:4px solid transparent}
+.ws-c b{display:block;font-size:16px}.ws-c span{font-size:13px;color:#8fb0a6}
+.ws-c:hover{background:#123a3f}.ws-c.on{background:#123a3f;border-left-color:#e07a1f}
+.ws-sub{margin:0 0 8px 14px;padding-left:8px;border-left:1px solid #2a4c4a}
+.ws-sub a{display:block;color:#cfe2dc;text-decoration:none;padding:5px 8px;border-radius:6px;font-size:15px}
+.ws-sub a:hover{background:#123a3f}.ws-sub a.on{color:#1a0f05;background:#e07a1f;font-weight:700}
+.ws-tabs{background:#0b2a2e;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:500 15px 'Alegreya Sans',system-ui,sans-serif;position:sticky;top:0;z-index:5}
+.ws-tabs a{color:#cfe2dc;text-decoration:none;padding:8px 12px;border-radius:6px}
+.ws-tabs a.on{color:#1a0f05;background:#e07a1f;font-weight:700}
+.ws-tabs .ws-t{color:#f2efe2;font-weight:700;padding:8px 12px 8px 0;margin-right:4px}
+.ws-tabs .ws-sep{flex:1}
+.ws-tabs .ws-cm{font-size:14px;color:#8fb0a6;padding:8px 4px}
+.ws-tabs a.ws-p{font-size:14px;padding:6px 10px;border:1px solid #2f5a56}
+.ws-tabs a.ws-p.on{border-color:#e07a1f}
+.ws-pane{min-width:0}
+@media(max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}.ws-side{position:static;height:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px}
+.ws-brand{font-size:20px;padding:4px 8px}.ws-h{display:none}.ws-c{flex:none;margin:0;padding:6px 10px}.ws-c span{display:none}.ws-sub{display:none}}
+</style><div class="ws"><nav class="ws-side" aria-label="Campaigns and battle sims"><a class="ws-brand" href="../../index.html">Wargames</a><div class="ws-h">Campaigns</div><a class="ws-c" href="../../anahuac/index.html"><b>Anáhuac</b><span>Active · Campaign Day 39</span></a><a class="ws-c" href="../../yiti/index.html"><b>Yi Ti</b><span>Active · Day ~40</span></a><div class="ws-h">Battle sims</div><a class="ws-c" href="../../khyzai/index.html"><b>Khyzai Fords</b><span>Finished · 5 commanders</span></a><a class="ws-c" href="../../demon-road/index.html"><b>Demon Road</b><span>Finished · 3 commanders</span></a><a class="ws-c" href="../../yunkai/index.html"><b>Yunkai</b><span>Finished · 2 commanders</span></a><a class="ws-c on" href="../../naval/index.html"><b>Volantene fleet</b><span>Finished · 2 commanders</span></a><div class="ws-sub"><a class="on" href="../../naval/dylan/index.html">Dylan</a><a class="" href="../../naval/nick/index.html">Nick</a></div><a class="ws-c" href="../../faceless-night/index.html"><b>Faceless Night</b><span>Finished · 3 battles</span></a><a class="ws-c" href="../../legion/index.html"><b>Legion of the Dragon</b><span>Finished · 5 operations</span></a></nav><div class="ws-pane"><nav class="ws-tabs" aria-label="Views of this run"><span class="ws-t">Volantene fleet › Dylan</span><a href="../index.html">Overview</a><a class="" href="index.html">Map</a><a class="on" href="battles.html">Battles</a><a class="" href="gm.html">GM board</a><span class="ws-sep"></span><span class="ws-cm">Commander:</span><a class="ws-p on" href="../dylan/battles.html">Dylan</a><a class="ws-p" href="../nick/battles.html">Nick</a></nav>
+<header><div>
+<h1>Volantene fleet: Dylan&#x27;s battle</h1>
+<p>After-action maps drawn from the log. Step through the phases.</p>
+<div class="pick" id="pick"></div>
+</div></header>
+<main>
+<div>
+<div class="wrap"><svg id="b" viewBox="0 0 1000 600" role="img" aria-label="Battle map">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 0,10Z" fill="context-stroke"/></marker></defs>
+<g id="ter"></g><g id="arr"></g><g id="units"></g><g id="fx"></g><g id="lbls"></g></svg></div>
+<div class="steps" id="steps"></div>
+<div class="key" id="key"></div>
+</div>
+<aside><section class="card" id="info"></section><section class="card" id="phase"></section></aside>
+</main>
+<script>
+// NATO-style (APP-6 / MIL-STD-2525 inspired) unit symbols for the wargame battle maps.
+// A unit is {f, k, x, y, w, h, t}. f = side: f friendly, a allied friendly, h hostile, n neutral, u unknown.
+// k = kind: inf, cav, shot (missile troops), mshot (mounted missile), hq, air, ship, eng, civ, spec, art.
+// x,y,w,h = the formation's frontage box; the symbol sits at its centre, label below.
+const NATO = (() => {
+  const FILL = {f:'#80e0ff', a:'#9fe6c8', h:'#ff8080', n:'#aaffaa', u:'#ffff80'};
+  const INK = '#101418';
+  const SW = 2.2;
+  function frame(side, cx, cy, k) {
+    const fill = FILL[side] || FILL.u, dash = side === 'u' ? ' stroke-dasharray="4 3"' : '';
+    if (k === 'air') {
+      if (side === 'h') return {svg:`<path d="M${cx-17},${cy+12} L${cx-17},${cy} L${cx},${cy-16} L${cx+17},${cy} L${cx+17},${cy+12}" fill="${fill}" stroke="${INK}" stroke-width="${SW}"/>`, b:[cx-11,cy-6,22,14]};
+      return {svg:`<path d="M${cx-18},${cy+12} L${cx-18},${cy} A18,16 0 0 1 ${cx+18},${cy} L${cx+18},${cy+12}" fill="${fill}" stroke="${INK}" stroke-width="${SW}"${dash}/>`, b:[cx-12,cy-6,24,14]};
+    }
+    if (k === 'ship') {
+      if (side === 'h') return {svg:`<path d="M${cx},${cy-16} L${cx+16},${cy} L${cx},${cy+16} L${cx-16},${cy}Z" fill="${fill}" stroke="${INK}" stroke-width="${SW}"/>`, b:[cx-8,cy-8,16,16]};
+      return {svg:`<circle cx="${cx}" cy="${cy}" r="15" fill="${fill}" stroke="${INK}" stroke-width="${SW}"${dash}/>`, b:[cx-9,cy-9,18,18]};
+    }
+    if (side === 'h') return {svg:`<path d="M${cx},${cy-19} L${cx+19},${cy} L${cx},${cy+19} L${cx-19},${cy}Z" fill="${fill}" stroke="${INK}" stroke-width="${SW}"/>`, b:[cx-9.5,cy-9.5,19,19]};
+    if (side === 'u') return {svg:`<rect x="${cx-17}" y="${cy-13}" width="34" height="26" rx="10" fill="${fill}" stroke="${INK}" stroke-width="${SW}"${dash}/>`, b:[cx-12,cy-9,24,18]};
+    return {svg:`<rect x="${cx-18}" y="${cy-12}" width="36" height="24" fill="${fill}" stroke="${INK}" stroke-width="${SW}"/>`, b:[cx-18,cy-12,36,24]};
+  }
+  function icon(k, b) {
+    const [x, y, w, h] = b, cx = x + w/2, cy = y + h/2, L = (a,c,d,e)=>`<path d="M${a},${c} L${d},${e}" stroke="${INK}" stroke-width="${SW}" fill="none"/>`;
+    switch (k) {
+      case 'inf': return L(x,y,x+w,y+h) + L(x,y+h,x+w,y);
+      case 'cav': return L(x,y+h,x+w,y);
+      case 'shot': return `<circle cx="${cx}" cy="${cy}" r="${Math.min(w,h)*0.22}" fill="${INK}"/>`;
+      case 'mshot': return L(x,y+h,x+w,y) + `<circle cx="${cx}" cy="${cy}" r="${Math.min(w,h)*0.2}" fill="${INK}"/>`;
+      case 'art': return `<circle cx="${cx}" cy="${cy}" r="${Math.min(w,h)*0.3}" fill="${INK}"/>`;
+      case 'eng': return `<path d="M${cx-w*0.32},${cy+h*0.22} L${cx-w*0.32},${cy-h*0.2} L${cx+w*0.32},${cy-h*0.2} L${cx+w*0.32},${cy+h*0.22} M${cx},${cy-h*0.2} L${cx},${cy+h*0.22}" stroke="${INK}" stroke-width="${SW}" fill="none"/>`;
+      case 'civ': return `<text x="${cx}" y="${cy+4}" text-anchor="middle" style="font:700 11px sans-serif;fill:${INK}">CIV</text>`;
+      case 'spec': return `<text x="${cx}" y="${cy+4.5}" text-anchor="middle" style="font:700 12px sans-serif;fill:${INK}">SOF</text>`;
+      case 'air': return `<path d="M${cx-w*0.45},${cy} Q${cx-w*0.2},${cy-h*0.55} ${cx},${cy} Q${cx+w*0.2},${cy-h*0.55} ${cx+w*0.45},${cy}" stroke="${INK}" stroke-width="${SW}" fill="none"/>`;
+      case 'ship': return `<path d="M${cx-w*0.45},${cy-h*0.05} L${cx+w*0.45},${cy-h*0.05} L${cx+w*0.28},${cy+h*0.35} L${cx-w*0.28},${cy+h*0.35}Z" fill="${INK}"/>`;
+      default: return '';
+    }
+  }
+  function unit(u, esc) {
+    const cx = u.x + u.w/2, cy = u.y + u.h/2, side = u.f || 'u', k = u.k || 'inf';
+    const fr = frame(side, cx, cy, k);
+    let s = `<g class="u${u.gm ? ' gm' : ''}">`;
+    if (u.w > 46 || u.h > 34) s += `<rect x="${u.x}" y="${u.y}" width="${u.w}" height="${u.h}" rx="4" fill="${FILL[side] || FILL.u}" fill-opacity=".28" stroke="${FILL[side] || FILL.u}" stroke-opacity=".9" stroke-width="2"${side === 'u' || u.ap ? ' stroke-dasharray="6 4"' : ''}/>`;
+    s += fr.svg;
+    if (k === 'hq') s += `<path d="M${fr.b[0]},${fr.b[1]} L${fr.b[0]},${fr.b[1]+fr.b[3]+16}" stroke="${INK}" stroke-width="${SW+0.6}"/>`;
+    else s += icon(k, fr.b);
+    s += `</g>`;
+    return s;
+  }
+  function label(u, esc) {
+    const cx = u.x + u.w/2, by = Math.max(u.y + u.h, u.y + u.h/2 + 20);
+    return `<text class="ul${u.gm ? ' gm' : ''}" x="${cx}" y="${by + 16}">${esc(u.t || '')}${u.ap ? ' (approx.)' : ''}</text>`;
+  }
+  const ARROW = {f:'#1f5fbf', a:'#1f8a6a', h:'#c0152f', n:'#3a7a3a', fire:'#ff8a1f'};
+  function arrow(a) {
+    const c = ARROW[a.s] || '#333';
+    return `<path class="${a.gm ? 'gm' : ''}" d="${a.d}" fill="none" stroke="${c}" stroke-width="${a.s === 'fire' ? 7 : 5}" stroke-linecap="round" ${a.s === 'fire' ? 'stroke-dasharray="2 8"' : a.ap ? 'stroke-dasharray="10 6"' : ''} marker-end="url(#ah)" opacity=".9"/>`;
+  }
+  const KEYS = {f:'Friendly', a:'Allied', h:'Hostile', n:'Neutral', u:'Unknown / reported'};
+  const KINDS = {inf:'Infantry ✕', cav:'Cavalry ╱', shot:'Missile troops ●', mshot:'Horse archers', hq:'Commander / HQ', air:'Dragon / wyvern', ship:'Ship', eng:'Engineers', civ:'Civilians, captives', spec:'Special / scouts', art:'Engines'};
+  function legend(units, esc) {
+    const sides = [...new Set(units.map(u => u.f || 'u'))], kinds = [...new Set(units.map(u => u.k || 'inf'))];
+    return sides.map(s => `<span><i style="background:${FILL[s]};border:1.5px solid #101418${s==='h'?';transform:rotate(45deg) scale(.8)':''}"></i>${KEYS[s]}</span>`).join('')
+      + kinds.map(k => `<span>${esc(KINDS[k] || k)}</span>`).join('');
+  }
+  return {unit, label, arrow, legend, FILL};
+})();
+
+{
+const B=[{"id": "bay", "name": "The storm hunt", "day": "Three days of shadowing, a storm night, two days of pursuit", "summary": "Bait, the storm, the hunt, the Triarch, and the battle of the dawn.", "result": "135 of 140 Volantene ships sunk or captured (96.4%), about 14,000 killed, about 27,000 slaves freed. No ships lost; 34 killed. Malaquo killed by Daemon; his head sent home.", "approx": "Schematic of the briefing's sketch map, not to scale. Ship groups and tracks are approximate.", "terrain": "<rect width=\"1000\" height=\"600\" fill=\"#2f6f86\"/>\n<path d=\"M0,0 L1000,0 1000,90 C820,110 700,200 600,330 L560,380 440,380 400,330 C300,200 180,110 0,90Z\" fill=\"#cdbb88\"/>\n<path d=\"M0,90 C180,110 300,200 400,330 L380,360 C300,250 160,150 0,140Z\" fill=\"#b9a776\"/>\n<path d=\"M1000,90 C820,110 700,200 600,330 L620,360 C700,250 840,150 1000,140Z\" fill=\"#b9a776\"/>\n<path d=\"M0,0 L1000,0 1000,40 0,40Z\" fill=\"#cdbb88\"/>\n<path d=\"M0,40 L0,140 C160,150 300,250 380,360 L400,330 C300,200 180,110 0,90Z\" fill=\"none\"/>\n<path d=\"M0,90 C180,110 300,200 400,330 L440,380 560,380 600,330 C700,200 820,110 1000,90\" fill=\"none\" stroke=\"#7a6a44\" stroke-width=\"3\"/>\n<path d=\"M440,380 L560,380 600,330 400,330Z\" fill=\"#2f6f86\"/>\n<ellipse cx=\"500\" cy=\"420\" rx=\"34\" ry=\"18\" fill=\"#8fa86a\" stroke=\"#5b6a3a\" stroke-width=\"2\"/>\n<g fill=\"#6b5a3e\"><circle cx=\"610\" cy=\"420\" r=\"6\"/><circle cx=\"628\" cy=\"432\" r=\"5\"/><circle cx=\"618\" cy=\"446\" r=\"7\"/><circle cx=\"640\" cy=\"418\" r=\"4\"/><\/g>\n<path d=\"M380,370 L350,410 L395,395Z\" fill=\"#b9a776\"/>\n<ellipse cx=\"500\" cy=\"545\" rx=\"40\" ry=\"16\" fill=\"#9fb07a\" stroke=\"#5b6a3a\" stroke-width=\"2\"/>\n<g fill=\"#5a6a78\" opacity=\".55\"><ellipse cx=\"140\" cy=\"500\" rx=\"140\" ry=\"80\"/><ellipse cx=\"200\" cy=\"560\" rx=\"120\" ry=\"60\"/><\/g>\n<text class=\"tt\" x=\"500\" y=\"30\">Ghiscari coast<\/text><text class=\"tt light\" x=\"500\" y=\"230\">Slaver's Bay<\/text>\n<text class=\"tt light\" x=\"500\" y=\"452\">Isle of Cedars<\/text><text class=\"tt light\" x=\"680\" y=\"440\">The Teeth<\/text><text class=\"tt light\" x=\"330\" y=\"425\">Wyvern Point<\/text>\n<text class=\"tt light\" x=\"500\" y=\"580\">Yaros<\/text><text class=\"tt light\" x=\"140\" y=\"505\">Storm building<\/text><text class=\"tt light\" x=\"820\" y=\"520\">Gulf of Grief<\/text>\n<text class=\"tt\" x=\"200\" y=\"128\">Yunkai<\/text><text class=\"tt\" x=\"800\" y=\"128\">Astapor<\/text>", "phases": [{"t": "The lure", "x": "The Ancalagon shows itself with Caraxes on deck: the Emperor's own ship, too tempting to leave. Malaquo chases it southwest, always just in sight.", "u": [{"f": "f", "k": "ship", "x": 430, "y": 470, "w": 30, "h": 30, "t": "Ancalagon, Caraxes"}, {"f": "h", "k": "ship", "x": 600, "y": 490, "w": 140, "h": 60, "t": "Volantene fleet in pursuit"}, {"f": "f", "k": "ship", "x": 230, "y": 150, "w": 60, "h": 40, "t": "Fleet waits"}], "a": [{"s": "f", "d": "M430,485 C360,490 300,490 260,495"}, {"s": "h", "d": "M600,520 C540,515 500,505 470,495"}]}, {"t": "Into the abyss", "x": "Dylan takes the Ancalagon through the heart of the storm, not its edge. A rogue wave nearly rolls her; the reinforced freeboard and freeing ports bring her through. The pursuing fleet is torn apart.", "u": [{"f": "f", "k": "ship", "x": 150, "y": 480, "w": 30, "h": 30, "t": "Ancalagon"}, {"f": "h", "k": "ship", "x": 200, "y": 430, "w": 40, "h": 30, "t": "Scattering"}, {"f": "h", "k": "ship", "x": 260, "y": 530, "w": 40, "h": 30, "t": "Scattering"}, {"f": "h", "k": "ship", "x": 320, "y": 470, "w": 40, "h": 30, "t": "Scattering"}], "a": [{"s": "f", "d": "M180,495 L120,520"}], "fx": [{"k": "x", "x": 230, "y": 455}, {"k": "x", "x": 280, "y": 545}]}, {"t": "The hunt", "x": "Dawn: Volantene ships alone across fifty miles of sea. Polybolos ships hunt them one at a time. Dylan boards the Triarch's ship and kills Malaquo in a duel.", "u": [{"f": "f", "k": "ship", "x": 200, "y": 460, "w": 60, "h": 40, "t": "Hunting squadrons"}, {"f": "h", "k": "ship", "x": 280, "y": 500, "w": 30, "h": 30, "t": "Malaquo's flagship"}, {"f": "f", "k": "ship", "x": 300, "y": 480, "w": 24, "h": 24, "t": "Ancalagon"}], "a": [{"s": "f", "d": "M260,480 L285,500"}, {"s": "fire", "d": "M240,470 L300,510"}], "fx": [{"k": "x", "x": 295, "y": 515}]}, {"t": "The battle of the dawn", "x": "The fleet splits: Salahor takes the larger, safer task, Dylan the chase. The remaining Volantene ships are caught at polybolos range, over 400 bolts a minute, and collapse. Five ships escape.", "u": [{"f": "f", "k": "ship", "x": 420, "y": 440, "w": 110, "h": 50, "t": "Salahor's squadron"}, {"f": "f", "k": "ship", "x": 650, "y": 470, "w": 60, "h": 40, "t": "Dylan's pursuit"}, {"f": "h", "k": "ship", "x": 500, "y": 500, "w": 120, "h": 50, "t": "Last of the fleet"}], "a": [{"s": "fire", "d": "M470,480 L520,505"}, {"s": "f", "d": "M680,490 L620,510"}], "fx": [{"k": "x", "x": 540, "y": 520}, {"k": "x", "x": 580, "y": 510}]}]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let bi=0,pi=0;
+function drawPick(){$('pick').innerHTML=B.length>1?B.map((b,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===bi}">${esc(b.name)}</button>`).join(''):''}
+function drawSteps(){const b=B[bi];$('steps').innerHTML=b.phases.map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="${i===pi}">${i+1}. ${esc(p.t)}</button>`).join('')}
+function draw(){
+  const b=B[bi],p=b.phases[pi];
+  $('ter').innerHTML=b.terrain;
+  $('arr').innerHTML=(p.a||[]).map(NATO.arrow).join('');
+  const us=p.u||[];
+  $('units').innerHTML=us.map(u=>NATO.unit(u,esc)).join('');
+  $('lbls').innerHTML=us.map(u=>NATO.label(u,esc)).join('');
+  $('fx').innerHTML=(p.fx||[]).map(f=>f.k==='fire'?`<circle cx="${f.x}" cy="${f.y}" r="18" fill="#ff8a1f" opacity=".55"/><circle cx="${f.x}" cy="${f.y}" r="8" fill="#ffd27a"/>`:`<path d="M${f.x-8},${f.y-8} L${f.x+8},${f.y+8} M${f.x+8},${f.y-8} L${f.x-8},${f.y+8}" stroke="#1a0a0a" stroke-width="4"/>`).join('');
+  $('info').innerHTML=`<h2>${esc(b.name)}</h2><p class="when">${esc(b.day)}</p><p>${esc(b.summary)}</p><p class="res"><b>Result.</b> ${esc(b.result)}</p>`+(b.approx?`<p class="apx">${esc(b.approx)}</p>`:'');
+  $('phase').innerHTML=`<h3>Phase ${pi+1} of ${b.phases.length}: ${esc(p.t)}</h3><p>${esc(p.x)}</p>`;
+  $('key').innerHTML=NATO.legend(b.phases.flatMap(q=>q.u||[]),esc)+'<span>✕ casualties</span><span>Dashed box or arrow: approximate</span>';
+  drawPick();drawSteps();try{history.replaceState(null,'','#'+b.id)}catch(e){}
+}
+$('pick').addEventListener('click',e=>{const t=e.target.closest('button');if(t){bi=+t.dataset.i;pi=0;draw()}});
+$('steps').addEventListener('click',e=>{const t=e.target.closest('button');if(t){pi=+t.dataset.p;draw()}});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const n=B[bi].phases.length;if(e.key==='ArrowRight'){pi=Math.min(n-1,pi+1);draw()}if(e.key==='ArrowLeft'){pi=Math.max(0,pi-1);draw()}});
+const h=location.hash.slice(1);const f=B.findIndex(b=>b.id===h);bi=f>=0?f:0;
+draw();
+}
+</script>
+</div></div></body></html>
