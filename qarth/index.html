@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Qarth rebuilt</title>
+<meta name="claude:search" content="A city builder set in Qarth after the siege of 305 AC. The player zones housing, bazaars and workshops, runs water, trade, taxes and laws, and governs a court of named characters with opinions, stress, plots and choice events. Isometric painted city with ships and triple walls. Similar to SimCity crossed with a grand strategy court game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#24141a;--bg2:#331d24;--bg3:#472a31;--ink:#fbeedd;--dim:#d3b7a6;--line:#5f3b41;--jade:#5fd0b1;--rose:#f0a391;--gold:#efbd5a;--bad:#ff8d78;--ttl:Marcellus,"Palatino Linotype",Georgia,serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#2c8991;color:var(--ink);font:16px/1.4 "Alegreya Sans","Gill Sans","Trebuchet MS",sans-serif;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:var(--bg3);border:1px solid var(--line);border-radius:4px;min-height:36px;padding:4px 12px}
+button:hover:not(:disabled){background:#5b373e}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],button.on,button.on:hover:not(:disabled),button[aria-pressed=true]:hover:not(:disabled){background:var(--jade);border-color:var(--jade);color:#10241f}
+:focus-visible{outline:3px solid var(--gold);outline-offset:1px}h2,h3{font:400 24px/1.1 var(--ttl);margin:0}h3{font-size:18px;margin:18px 0 6px}p{margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}.good{color:var(--jade)}.bad{color:var(--bad)}.dim{color:var(--dim)}.num{font-variant-numeric:tabular-nums}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#top{background:var(--bg);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--line);z-index:3}
+#top b{font-weight:700}#city{font:400 21px/1 var(--ttl);display:flex;flex-direction:column;gap:3px}#city small{font:500 13px/1 "Alegreya Sans",sans-serif;color:var(--dim)}
+.st{display:flex;flex-direction:column;line-height:1.1;font-size:13px;color:var(--dim)}.st b{font-size:18px;color:var(--ink);white-space:nowrap}.st small{font-size:13px}
+#speed{display:flex;gap:3px}#speed button{width:40px;padding:0}#tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+#mid{position:relative;overflow:hidden}#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#side{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);border-left:1px solid var(--line);overflow-y:auto;padding:14px 16px 28px;z-index:4}
+#side header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#dock{background:var(--bg);border-top:1px solid var(--line);z-index:3}#cats{display:flex;gap:4px;overflow-x:auto;padding:6px 10px 0}#cats button{flex:none;border-bottom-left-radius:0;border-bottom-right-radius:0}
+#items{display:flex;gap:6px;overflow-x:auto;padding:6px 10px 8px;background:var(--bg2);min-height:92px}#items button{flex:none;width:118px;display:grid;grid-template-rows:46px auto auto;justify-items:center;align-content:start;padding:4px;line-height:1.1;font-size:14px;text-align:center}#items canvas{max-width:100px;height:46px;object-fit:contain}#items small{font-size:13px;color:var(--gold)}#items button.on small{color:#10241f}
+#tip{position:absolute;left:12px;bottom:10px;max-width:min(360px,calc(100% - 24px));background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;z-index:2;pointer-events:none}#tip p{margin:0;font-size:15px}#tip b{font:400 17px/1.2 var(--ttl)}#tip ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+#dem{position:absolute;left:12px;top:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;z-index:2;width:170px;font-size:14px}#dem div{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:4px}#dem i{display:block;height:8px;background:linear-gradient(90deg,var(--bg3) 0 50%,var(--bg2) 50%);position:relative}#dem i u{position:absolute;top:0;bottom:0}
+#ctl{position:absolute;right:12px;bottom:10px;display:flex;flex-direction:column;gap:4px;z-index:2;align-items:flex-end}#ctl select{background:var(--bg3);border:1px solid var(--line);border-radius:4px;min-height:36px;padding:4px 6px}#ctl div{display:flex;gap:4px}
+#news{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:2;width:min(440px,calc(100% - 350px));display:grid;gap:4px;pointer-events:none}#news p{margin:0;background:var(--bg);border-left:4px solid var(--dim);padding:6px 12px;font-size:15px}#news p.good{border-color:var(--jade);color:var(--ink)}#news p.bad{border-color:var(--bad);color:var(--ink)}
+#mid.open #news{left:196px;transform:none;width:auto;right:416px}#mid.open #ctl{right:412px}
+#cost{position:absolute;z-index:2;background:var(--bg);padding:3px 9px;border-radius:4px;pointer-events:none;font-size:15px;white-space:nowrap}
+.veil{position:absolute;inset:0;background:rgba(28,12,18,.45);display:grid;place-items:center;z-index:6;padding:12px;overflow-y:auto}
+.card{background:var(--bg);border:1px solid #87565a;border-radius:6px;width:min(680px,100%);overflow:hidden;max-height:100%;overflow-y:auto}
+.scene{height:148px;position:relative;overflow:hidden;display:flex;align-items:flex-end}.scene>svg.bg{position:absolute;inset:0;width:100%;height:100%}.scene .pt{position:relative;margin:0 0 0 20px;height:132px}.scene .pt svg{width:132px;height:132px;border-radius:6px 6px 0 0}.scene .nm{position:relative;margin:0 0 10px 14px;background:rgba(28,12,18,.82);padding:4px 12px;border-radius:4px;line-height:1.2}.scene .nm b{font:400 18px var(--ttl)}
+.body{padding:14px 20px 18px}.body>p{font-size:18px;line-height:1.5;margin:8px 0 14px}.opt{display:block;width:100%;text-align:left;margin-top:7px;padding:9px 14px;font-size:17px;font-weight:700;line-height:1.25}.opt span{display:block;font-size:14.5px;font-weight:500;margin-top:3px;color:var(--dim)}
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.start button{text-align:left;padding:10px 12px;font-weight:700;line-height:1.25}.start span{display:block;font-weight:400;font-size:14.5px;color:var(--dim);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:4px 2px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}td:first-child,th:first-child{text-align:left}th{color:var(--dim);font-size:14px}tr.sum td{font-weight:800}
+label.sl{display:grid;grid-template-columns:1fr auto;margin:10px 0;font-size:16px}label.sl input{grid-column:1/-1;width:100%;accent-color:var(--jade);height:28px}label.sl small{grid-column:1/-1;color:var(--dim);font-size:14px}
+label.ck{display:grid;grid-template-columns:26px 1fr;padding:7px 0;border-bottom:1px solid var(--line);line-height:1.2}label.ck input{width:19px;height:19px;accent-color:var(--jade)}label.ck small{color:var(--dim);font-size:14px;display:block}
+.bar{height:8px;background:var(--bg3);border-radius:2px;overflow:hidden}.bar u{display:block;height:100%;background:var(--jade)}
+.who{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start;line-height:1.25}.who svg{width:58px;height:58px;border-radius:4px}.who select{width:100%;background:var(--bg3);border:1px solid var(--line);border-radius:4px;min-height:34px;margin-top:4px;padding:2px 6px}.who .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.who button{min-height:32px;font-size:14px;padding:2px 10px}.who small{font-size:14px;color:var(--dim);display:block}
+.goal{padding:8px 0;border-bottom:1px solid var(--line)}.goal .bar{margin-top:5px}.goal small{color:var(--dim);font-size:14px}
+.trade{padding:7px 0;border-bottom:1px solid var(--line)}.trade div{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.trade select{background:var(--bg3);border:1px solid var(--line);border-radius:4px;min-height:34px}.trade input{width:76px;background:var(--bg3);border:1px solid var(--line);border-radius:4px;min-height:34px;padding:2px 6px}.trade small{color:var(--dim);font-size:14px}
+textarea{width:100%;height:80px;background:var(--bg3);border:1px solid var(--line);border-radius:4px;font-size:13px}
+svg.ch{display:block;width:100%;height:120px}
+@media(max-width:900px){#top{gap:4px 12px;padding:5px 8px}.st{font-size:13px}.st b{font-size:16px}#tabs{margin-left:0;flex-wrap:nowrap;overflow-x:auto;width:100%}#tabs button{flex:none}#news{width:auto;left:192px;right:12px;transform:none}}
+@media(max-width:600px){#city{font-size:18px}.st.opt2{display:none}#dem{width:134px;top:8px;left:8px;font-size:13px;padding:5px 7px}#dem div{grid-template-columns:70px 1fr}#news{left:150px;right:8px;top:8px}#news p:nth-child(n+2){display:none}.start{grid-template-columns:1fr}.scene{height:112px}.scene .pt,.scene .pt svg{height:100px;width:100px}.body{padding:12px 14px}.body>p{font-size:16.5px}#items{min-height:0}#items button{width:104px}#mid.open #news,#mid.open #ctl{display:none}#tip{max-width:calc(100% - 186px);padding:6px 9px}#tip p{font-size:14px}}
+.home{align-self:center;color:var(--gold);padding:4px 6px;white-space:nowrap}</style></head><body>
+<div id="app">
+<div id="top">
+ <div id="city"><span>Qarth</span><small><span id="rank"></span> · <span id="saved">Not started</span></small></div>
+ <div class="st"><span id="date"></span><div id="speed"><button data-s="0" aria-label="Pause" title="Pause (space)">❚❚</button><button data-s="1" aria-label="Slow" title="Slow (1)">▶</button><button data-s="2" aria-label="Medium" title="Medium (2)">▶▶</button><button data-s="3" aria-label="Fast" title="Fast (3)">▶▶▶</button></div></div>
+ <div class="st">Vault<b class="num" id="cash"></b><small class="num" id="net"></small></div>
+ <div class="st">People<b class="num" id="pop"></b><small id="work"></small></div>
+ <div class="st">Food<b class="num" id="food"></b><small id="moons"></small></div>
+ <div class="st opt2">Order<b class="num" id="ord"></b></div><div class="st opt2">Health<b class="num" id="hea"></b></div><div class="st opt2">Trade<b class="num" id="conf"></b></div><div class="st opt2">Stress<b class="num" id="str"></b></div>
+ <div id="tabs"><button data-p="court">Court</button><button data-p="ledger">Ledger</button><button data-p="trade">Trade</button><button data-p="laws">Taxes and laws</button><button data-p="goals">Charters</button><button data-p="log">Chronicle</button><a class="home" href="../index.html">Wargames</a></div>
+</div>
+<div id="mid"><canvas id="map" tabindex="0" aria-label="City map"></canvas>
+ <div id="dem"><div>Housing<i><u id="dr"></u></i></div><div>Bazaars<i><u id="dc"></u></i></div><div>Workshops<i><u id="di"></u></i></div></div>
+ <div id="news" aria-live="polite"></div><div id="tip" hidden></div><div id="cost" hidden></div>
+ <div id="ctl"><select id="view" aria-label="Map view"><option value="">City</option><option value="val">Land value</option><option value="water">Water</option><option value="market">Markets</option><option value="temple">Temples</option><option value="health">Healing</option><option value="watch">Watch</option><option value="fire">Fire cover</option><option value="learn">Learning</option><option value="fun">Amusement</option><option value="smoke">Smoke and blight</option><option value="fert">Farmland</option></select>
+  <div><button id="low" aria-pressed="false" title="Lower the walls (H)">Low walls</button><button id="undo" title="Undo (Ctrl+Z)">Undo</button></div><div><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div></div>
+ <aside id="side" hidden></aside><div id="veil" class="veil" hidden></div>
+</div>
+<div id="dock"><div id="cats"></div><div id="items"></div></div>
+</div>
+<script src="sim.js?v=a70d616d"></script><script src="story.js?v=ba32b033"></script><script src="art.js?v=8d68704b"></script><script src="ui.js?v=db156c1b"></script>
+</body></html>
